@@ -217,9 +217,9 @@ class RentalCart {
         if (cartModal) {
             console.log('Cart modal found');
             const closeBtn = document.getElementById('cartClose');
-            document.querySelector(".btn-outline").addEventListener("click", function() {
-    rentalCart.closeCart();
-});
+            document.querySelector(".btn-outline").addEventListener("click", function () {
+                rentalCart.closeCart();
+            });
             if (closeBtn) {
                 closeBtn.addEventListener('click', () => this.closeCart());
             }
@@ -334,6 +334,185 @@ class RentalCart {
         if (cartTotal) {
             cartTotal.style.display = 'none';
         }
+
+        // Restore cart footer visibility (may have been hidden by checkout form)
+        const cartFooter = document.querySelector('.cart-footer');
+        if (cartFooter) cartFooter.style.display = '';
+    }
+
+    // Show checkout form with customer details fields
+    showCheckoutForm() {
+        if (!this.cart || this.cart.length === 0) {
+            alert('Your cart is empty');
+            return;
+        }
+
+        const cartContent = document.getElementById('cartContent');
+        if (!cartContent) return;
+
+        // Build equipment summary
+        let equipmentSummary = '';
+        this.cart.forEach((item, i) => {
+            equipmentSummary += `
+                <div style="display:flex; align-items:center; gap:12px; padding:10px 0; border-bottom:1px solid #eee;">
+                    <div style="width:50px; height:50px; border-radius:8px; overflow:hidden; flex-shrink:0; background:#f5f5f5;">
+                        <img src="${item.image || 'https://via.placeholder.com/50'}" alt="${item.name}" 
+                            style="width:100%; height:100%; object-fit:cover;">
+                    </div>
+                    <div style="flex:1;">
+                        <strong style="font-size:0.95rem;">${item.name}</strong>
+                        <div style="font-size:0.82rem; color:#666; margin-top:2px;">
+                            Qty: ${item.quantity} &bull; ${item.rentalDays} days 
+                            (${item.startDate} to ${item.endDate})
+                        </div>
+                    </div>
+                </div>
+            `;
+        });
+
+        cartContent.innerHTML = `
+            <div class="checkout-form-container" style="padding: 5px 0;">
+                <div style="text-align:center; margin-bottom:20px;">
+                    <i class="fas fa-clipboard-check" style="font-size:2rem; color:#8B0000;"></i>
+                    <h3 style="margin:10px 0 5px; color:#1a1a2e; font-size:1.2rem;">Complete Your Rental Inquiry</h3>
+                    <p style="color:#666; font-size:0.9rem;">Enter your details and we'll get back to you within 24 hours</p>
+                </div>
+
+                <div style="background:#f8f9fa; border-radius:10px; padding:15px; margin-bottom:20px;">
+                    <h4 style="margin:0 0 10px; font-size:0.95rem; color:#555;">
+                        <i class="fas fa-boxes" style="color:#8B0000; margin-right:6px;"></i>
+                        Equipment Summary (${this.cart.length} item${this.cart.length > 1 ? 's' : ''})
+                    </h4>
+                    ${equipmentSummary}
+                </div>
+
+                <form id="cartCheckoutForm" onsubmit="rentalCart.submitCheckout(event)" style="display:flex; flex-direction:column; gap:14px;">
+                    <div style="display:flex; flex-direction:column; gap:5px;">
+                        <label style="font-weight:600; font-size:0.88rem; color:#333;">
+                            <i class="fas fa-user" style="color:#8B0000; margin-right:5px;"></i> Full Name *
+                        </label>
+                        <input type="text" name="checkout_name" id="checkoutName" placeholder="Enter your full name" required
+                            style="padding:12px 14px; border:1.5px solid #ddd; border-radius:8px; font-size:0.95rem; outline:none; transition:border 0.2s;"
+                            onfocus="this.style.borderColor='#8B0000'" onblur="this.style.borderColor='#ddd'">
+                    </div>
+                    <div style="display:flex; flex-direction:column; gap:5px;">
+                        <label style="font-weight:600; font-size:0.88rem; color:#333;">
+                            <i class="fas fa-phone" style="color:#8B0000; margin-right:5px;"></i> Phone Number *
+                        </label>
+                        <input type="tel" name="checkout_phone" id="checkoutPhone" placeholder="+971 50 XXX XXXX" required
+                            style="padding:12px 14px; border:1.5px solid #ddd; border-radius:8px; font-size:0.95rem; outline:none; transition:border 0.2s;"
+                            onfocus="this.style.borderColor='#8B0000'" onblur="this.style.borderColor='#ddd'">
+                    </div>
+                    <div style="display:flex; flex-direction:column; gap:5px;">
+                        <label style="font-weight:600; font-size:0.88rem; color:#333;">
+                            <i class="fas fa-envelope" style="color:#8B0000; margin-right:5px;"></i> Email Address *
+                        </label>
+                        <input type="email" name="checkout_email" id="checkoutEmail" placeholder="you@example.com" required
+                            style="padding:12px 14px; border:1.5px solid #ddd; border-radius:8px; font-size:0.95rem; outline:none; transition:border 0.2s;"
+                            onfocus="this.style.borderColor='#8B0000'" onblur="this.style.borderColor='#ddd'">
+                    </div>
+                    <div style="display:flex; gap:10px; margin-top:6px;">
+                        <button type="button" onclick="rentalCart.renderCart()" 
+                            style="flex:1; padding:12px; background:#f0f0f0; color:#333; border:none; border-radius:8px; font-size:0.95rem; font-weight:600; cursor:pointer;">
+                            <i class="fas fa-arrow-left"></i> Back to Cart
+                        </button>
+                        <button type="submit" id="checkoutSubmitBtn"
+                            style="flex:2; padding:12px; background:#8B0000; color:white; border:none; border-radius:8px; font-size:0.95rem; font-weight:600; cursor:pointer; transition:background 0.2s;"
+                            onmouseover="this.style.background='#a01010'" onmouseout="this.style.background='#8B0000'">
+                            <i class="fas fa-paper-plane"></i> Submit Rental Inquiry
+                        </button>
+                    </div>
+                </form>
+            </div>
+        `;
+
+        // Hide the cart footer (total + buttons) while showing checkout form
+        const cartFooter = document.querySelector('.cart-footer');
+        if (cartFooter) cartFooter.style.display = 'none';
+    }
+
+    // Submit checkout form to backend
+    submitCheckout(e) {
+        e.preventDefault();
+
+        const name = document.getElementById('checkoutName').value.trim();
+        const phone = document.getElementById('checkoutPhone').value.trim();
+        const email = document.getElementById('checkoutEmail').value.trim();
+        const submitBtn = document.getElementById('checkoutSubmitBtn');
+
+        if (!name || !phone || !email) {
+            alert('Please fill in all fields');
+            return;
+        }
+
+        // Build equipment list string
+        const equipmentList = this.cart.map(item =>
+            `${item.name} (Qty: ${item.quantity}, ${item.rentalDays} days: ${item.startDate} to ${item.endDate})`
+        ).join('\n');
+
+        // Get date range from cart items
+        const startDates = this.cart.map(item => item.startDate).sort();
+        const endDates = this.cart.map(item => item.endDate).sort().reverse();
+
+        // Show loading
+        const originalText = submitBtn.innerHTML;
+        submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Submitting...';
+        submitBtn.disabled = true;
+
+        const formData = new FormData();
+        formData.append('name', name);
+        formData.append('email', email);
+        formData.append('phone', phone);
+        formData.append('service', 'Cart Rental Inquiry');
+        formData.append('message', `Rental inquiry for ${this.cart.length} equipment item(s)`);
+        formData.append('equipment_list', equipmentList);
+        formData.append('start_date', startDates[0] || '');
+        formData.append('end_date', endDates[0] || '');
+
+        fetch('/api/quote', {
+            method: 'POST',
+            body: formData
+        })
+            .then(response => response.json())
+            .then(data => {
+                console.log('[Cart Checkout] Response:', data);
+                if (data.success) {
+                    // Clear cart
+                    this.clearCart();
+
+                    // Show success in the cart modal
+                    const cartContent = document.getElementById('cartContent');
+                    if (cartContent) {
+                        cartContent.innerHTML = `
+                        <div style="text-align:center; padding:40px 20px;">
+                            <i class="fas fa-check-circle" style="font-size:3rem; color:#28a745; margin-bottom:15px;"></i>
+                            <h3 style="color:#1a1a2e; margin-bottom:10px;">Inquiry Submitted!</h3>
+                            <p style="color:#666; font-size:0.95rem; margin-bottom:20px;">
+                                Thank you, <strong>${name}</strong>! Our team will review your rental request and contact you at 
+                                <strong>${phone}</strong> within 24 hours.
+                            </p>
+                            <button onclick="rentalCart.closeCart()" 
+                                style="padding:12px 30px; background:#8B0000; color:white; border:none; border-radius:8px; font-size:1rem; font-weight:600; cursor:pointer;">
+                                <i class="fas fa-times"></i> Close
+                            </button>
+                        </div>
+                    `;
+                    }
+                    // Hide footer
+                    const cartFooter = document.querySelector('.cart-footer');
+                    if (cartFooter) cartFooter.style.display = 'none';
+                } else {
+                    alert('Error: ' + (data.message || 'Something went wrong'));
+                    submitBtn.innerHTML = originalText;
+                    submitBtn.disabled = false;
+                }
+            })
+            .catch(error => {
+                console.error('[Cart Checkout] Error:', error);
+                alert('An error occurred. Please try again.');
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+            });
     }
 
     // Quantity control methods
@@ -393,7 +572,6 @@ class RentalCart {
         this.cart = [];
         this.saveCart();
         this.updateCartBadge();
-        this.renderCart();
     }
 }
 
@@ -402,6 +580,15 @@ let rentalCart;
 document.addEventListener('DOMContentLoaded', () => {
     rentalCart = new RentalCart();
 });
+
+// Global checkout function — called by "Proceed to Checkout" button
+function checkout() {
+    if (!rentalCart || rentalCart.getItemCount() === 0) {
+        alert('Your cart is empty');
+        return;
+    }
+    rentalCart.showCheckoutForm();
+}
 
 // Global function to add item to cart (called from equipment cards)
 function addToCart(itemData) {
@@ -424,4 +611,5 @@ function addToCart(itemData) {
 // Make cart functions globally accessible
 window.rentalCart = rentalCart;
 window.addToCart = addToCart;
+window.checkout = checkout;
 

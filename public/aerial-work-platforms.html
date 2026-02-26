@@ -129,14 +129,7 @@
     <script src="contact-widget.js"></script>
     <script src="script.js"></script>
     <script src="equipment.js"></script>
-    <script>
-        function checkout() {
-            if (!rentalCart || rentalCart.getItemCount() === 0) {
-                alert('Your cart is empty');
-                return;
-            }
-            alert('Checkout functionality would be implemented here. Cart items:\n\n' +
-                rentalCart.cart.map(item => `- ${item.name} x${item.quantity} (${item.rentalDays || 'N/A'} days)`).join('\n') +
+    <script>        // checkout() is now handled by cart.js x${item.quantity} (${item.rentalDays || 'N/A'} days)`).join('\n') +
                 `\n\nTotal: AED ${rentalCart.getTotal().toFixed(2)}`);
         }
     </script>

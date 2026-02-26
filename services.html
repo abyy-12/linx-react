@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LINX | Our Services</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="modal.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;800&family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <img src="logo.jpeg" alt="LINX Logo" class="custom-logo">
+            </div>
+
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html#home" class="nav-link">HOME</a></li>
+                <li><a href="equipment.html" class="nav-link">EQUIPMENT</a></li>
+                <li><a href="services.html" class="nav-link active">SERVICES</a></li>
+                <li><a href="about.html" class="nav-link">ABOUT</a></li>
+                <li><a href="career.html" class="nav-link">CAREERS</a></li>
+                <li><a href="contact.html" class="nav-link">CONTACT</a></li>
+            </ul>
+
+            <div class="nav-right">
+                <button class="cart-icon-btn" id="cartIcon" title="View Cart">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-badge" id="cartBadge">0</span>
+                </button>
+                <button class="btn-primary" id="inquiryBtn">
+                    <i class="fas fa-phone-alt"></i> Get Quote
+                </button>
+                <div class="hamburger" id="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Services -->
+    <section class="section page-no-hero" id="services">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Our <span class="highlight">Services</span></h2>
+                <p class="section-subtitle">Comprehensive Construction & Transportation Solutions</p>
+                <p class="section-description">
+                    We offer a wide range of services to support your projects from start to finish.
+                </p>
+            </div>
+
+            <div class="services-grid">
+                <!-- Service 1: Heavy Equipment Rentals -->
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-cogs"></i>
+                    </div>
+                    <div class="service-content">
+                        <h3>Heavy Equipment Rentals</h3>
+                        <p>From cranes to forklifts and manlifts, we offer a range of high-performance equipment to suit
+                            your project needs.</p>
+                        <ul class="service-features">
+                            <li><i class="fas fa-check"></i> Mobile Cranes & Lifting Equipment</li>
+                            <li><i class="fas fa-check"></i> Forklifts & Manlifts</li>
+                            <li><i class="fas fa-check"></i> Earth Moving Machinery</li>
+                            <li><i class="fas fa-check"></i> Operator Services Available</li>
+                        </ul>
+                        <a href="equipment.html" class="btn-primary" style="margin-top: 20px;">
+                            <i class="fas fa-eye"></i> View Equipment Catalog
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Service 2: Transport Services -->
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-truck-moving"></i>
+                    </div>
+                    <div class="service-content">
+                        <h3>Transport Services</h3>
+                        <p>We provide reliable transportation solutions using our fleet of trucks and tankers, perfect
+                            for moving equipment and goods efficiently.</p>
+                        <ul class="service-features">
+                            <li><i class="fas fa-check"></i> Flatbed & Low-Bed Trailers</li>
+                            <li><i class="fas fa-check"></i> Heavy-Duty Trailers</li>
+                            <li><i class="fas fa-check"></i> Tipper Trucks</li>
+                            <li><i class="fas fa-check"></i> GPS Tracked Fleet</li>
+                        </ul>
+                        <a href="equipment.html?filter=transport" class="btn-primary"
+                            style="margin-top: 20px; text-decoration: none;">
+                            <i class="fas fa-truck"></i> View Transport Equipment
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Service 3: Vehicle Rentals -->
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-car-alt"></i>
+                    </div>
+                    <div class="service-content">
+                        <h3>Vehicle Rentals</h3>
+                        <p>Flexible rental options for cars, buses, and other light vehicles with monthly and weekly
+                            terms.</p>
+                        <ul class="service-features">
+                            <li><i class="fas fa-check"></i> Passenger Cars & SUVs</li>
+                            <li><i class="fas fa-check"></i> Minibuses & Coasters</li>
+                            <li><i class="fas fa-check"></i> Monthly/Weekly Rentals</li>
+                            <li><i class="fas fa-check"></i> Full Insurance Coverage</li>
+                        </ul>
+                        <a href="equipment.html?filter=vehicle-rental" class="btn-primary"
+                            style="margin-top: 20px; text-decoration: none;">
+                            <i class="fas fa-car"></i> View Rental Vehicles
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Service 4: Staff Transportation -->
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="service-content">
+                        <h3>Staff Transportation</h3>
+                        <p>Safe and comfortable transportation solutions to ensure smooth movement of your team to and
+                            from job sites.</p>
+                        <ul class="service-features">
+                            <li><i class="fas fa-check"></i> Daily Staff Pickup/Drop</li>
+                            <li><i class="fas fa-check"></i> Shift-Based Transport</li>
+                            <li><i class="fas fa-check"></i> AC Comfort Vehicles</li>
+                            <li><i class="fas fa-check"></i> Experienced Drivers</li>
+                        </ul>
+                        <a href="equipment.html?filter=staff-transport" class="btn-primary"
+                            style="margin-top: 20px; text-decoration: none;">
+                            <i class="fas fa-user-friends"></i> View Staff Transport
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Steps -->
+    <section class="section bg-light" id="process">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Our <span class="highlight">Process</span></h2>
+                <p class="section-subtitle">Simple & Efficient Service Delivery</p>
+            </div>
+
+            <div class="process-steps">
+                <div class="process-step">
+                    <div class="step-number">1</div>
+                    <h3>Enquiry</h3>
+                    <p>Discuss your project requirements and assess the equipment or services needed.</p>
+                </div>
+
+                <div class="process-step">
+                    <div class="step-number">2</div>
+                    <h3>Quotation</h3>
+                    <p>Receive a detailed quote with transparent pricing and service specifications.</p>
+                </div>
+
+                <div class="process-step">
+                    <div class="step-number">3</div>
+                    <h3>Approval</h3>
+                    <p>Review and approve the quotation. We prepare all necessary documentation.</p>
+                </div>
+
+                <div class="process-step">
+                    <div class="step-number">4</div>
+                    <h3>Delivery</h3>
+                    <p>Equipment delivery or service execution as per agreed schedule and terms.</p>
+                </div>
+
+                <div class="process-step">
+                    <div class="step-number">5</div>
+                    <h3>Support</h3>
+                    <p>Ongoing support during rental period or service execution with 24/7 assistance.</p>
+                </div>
+
+                <div class="process-step">
+                    <div class="step-number">6</div>
+                    <h3>Completion</h3>
+                    <p>Service completion, equipment pickup, and final settlement of accounts.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section footer-about">
+                    <h3 class="footer-logo">LINX</h3>
+                    <p class="footer-tagline">General Transporting and Contracting</p>
+                    <p class="footer-description">
+                        Your trusted partner for heavy equipment rental, transportation, and comprehensive construction
+                        services across the Gulf region.
+                    </p>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html#home">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="equipment.html">Equipment</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Our Services</h4>
+                    <ul>
+                        <li><a href="services.html#services">Heavy Equipment Rental</a></li>
+                        <li><a href="services.html#services">Transport Services</a></li>
+                        <li><a href="services.html#services">Vehicle Rentals</a></li>
+                        <li><a href="services.html#services">Staff Transportation</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section footer-contact">
+                    <h4>Contact Us</h4>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i><span>M44,Musaffah,Abu Dhabi</span></li>
+                        <li><i class="fas fa-phone"></i><span>+971 50 832 5721</span></li>
+                        <li><i class="fas fa-envelope"></i><span>infolinxtransport@gmail.com</span></li>
+                        <li><i class="fas fa-clock"></i><span>Sat - Thu: 8:00 AM - 6:00 PM</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2024 LINX General Transporting and Contracting. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Inquiry Modal -->
+    <div class="modal" id="inquiryModal">
+        <div class="modal-content">
+            <button class="modal-close" id="modalClose">&times;</button>
+            <h2><i class="fas fa-file-invoice"></i> Request a Quote</h2>
+            <form id="quickInquiryForm">
+                <div class="form-group">
+                    <input type="text" name="name" placeholder="Your Name" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" name="email" placeholder="Your Email" required>
+                </div>
+                <div class="form-group">
+                    <input type="tel" name="phone" placeholder="Phone Number" required>
+                </div>
+                <div class="form-group">
+                    <select id="serviceSelect" name="service" required>
+                        <option value="" disabled selected>Select Service Required</option>
+                        <option>Heavy Equipment Rentals</option>
+                        <option>Transport Services</option>
+                        <option>Vehicle Rentals</option>
+                        <option>Staff Transportation</option>
+                        <option>Water Supply Services</option>
+                        <option>Multiple Services</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <textarea name="message" placeholder="Project Details & Requirements" rows="3"></textarea>
+                </div>
+                <button type="submit" class="btn-submit">
+                    <i class="fas fa-paper-plane"></i> Submit Quote Request
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Cart Modal -->
+    <div class="modal" id="cartModal">
+        <div class="modal-content cart-modal-content">
+            <button class="modal-close" id="cartClose">&times;</button>
+            <h2><i class="fas fa-shopping-cart"></i> Rental Cart</h2>
+            <div id="cartContent"></div>
+            <div class="cart-footer">
+                <div class="cart-total">
+                    <strong>Total: <span id="cartTotal">AED 0.00</span></strong>
+                </div>
+                <div class="cart-actions">
+                    <button class="btn-outline" onclick="rentalCart.closeCart()">
+                        <i class="fas fa-arrow-left"></i> Continue Shopping
+                    </button>
+                    <button class="btn-primary" onclick="checkout()">
+                        <i class="fas fa-check"></i> Proceed to Checkout
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="cart.js"></script>
+    <script src="contact-widget.js"></script>
+    <script src="script.js"></script>
+    <script>
+        function openInquiryModal() {
+            const inquiryModal = document.getElementById('inquiryModal');
+            if (inquiryModal) {
+                inquiryModal.style.display = 'flex';
+                document.body.style.overflow = 'hidden';
+            }
+        }
+        function checkout() {
+            if (!rentalCart || rentalCart.getItemCount() === 0) {
+                alert('Your cart is empty');
+                return;
+            }
+            alert('Checkout functionality would be implemented here.');
+        }
+    </script>
+</body>
+
+</html>

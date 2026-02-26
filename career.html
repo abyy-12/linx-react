@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LINX | Careers</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="modal.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;800&family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <img src="logo.jpeg" alt="LINX Logo" class="custom-logo">
+            </div>
+
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html#home" class="nav-link">HOME</a></li>
+                <li><a href="equipment.html" class="nav-link">EQUIPMENT</a></li>
+                <li><a href="services.html" class="nav-link">SERVICES</a></li>
+                <li><a href="about.html" class="nav-link">ABOUT</a></li>
+                <li><a href="career.html" class="nav-link active">CAREERS</a></li>
+                <li><a href="contact.html" class="nav-link">CONTACT</a></li>
+            </ul>
+
+            <div class="nav-right">
+                <button class="cart-icon-btn" id="cartIcon" title="View Cart">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-badge" id="cartBadge">0</span>
+                </button>
+                <button class="btn-primary" id="inquiryBtn">
+                    <i class="fas fa-phone-alt"></i> Get Quote
+                </button>
+                <div class="hamburger" id="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Careers Heading -->
+    <section class="career-page-heading">
+        <div class="container">
+            <h1>Careers</h1>
+        </div>
+    </section>
+
+
+
+    <!-- Current Openings -->
+    <section class="section bg-light" id="openings">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Current <span class="highlight">Openings</span></h2>
+                <p class="section-description">Explore our latest career opportunities and join our growing team.</p>
+            </div>
+
+            <div class="openings-compact-grid" id="openingsGrid">
+                <!-- Job 1 -->
+                <div class="job-card-compact">
+                    <span class="job-badge">Full-time</span>
+                    <h3>Heavy Equipment Operator</h3>
+                    <p>Operate cranes, forklifts, and heavy machinery on construction sites with strict adherence to
+                        safety protocols.</p>
+                    <button class="btn-primary apply-btn"
+                        onclick="openApplyPanel('Heavy Equipment Operator', 'Full-time', ['Valid UAE Driving License (Heavy)', 'Minimum 3 years experience in heavy equipment operation', 'Knowledge of safety procedures and protocols', 'Physical fitness and ability to work in outdoor conditions', 'Basic communication skills in English'])">
+                        <i class="fas fa-paper-plane"></i> Apply Now
+                    </button>
+                </div>
+
+                <!-- Job 2 -->
+                <div class="job-card-compact">
+                    <span class="job-badge">Full-time</span>
+                    <h3>Diesel Mechanic</h3>
+                    <p>Maintain and repair diesel-powered equipment and vehicles, perform diagnostics and ensure fleet
+                        readiness.</p>
+                    <button class="btn-primary apply-btn"
+                        onclick="openApplyPanel('Diesel Mechanic', 'Full-time', ['Diploma in Mechanical/Diesel Engineering', 'Minimum 5 years experience in diesel engine repair', 'Hands-on knowledge of hydraulic and electrical systems', 'Ability to read technical diagrams and manuals', 'Valid UAE driving license preferred'])">
+                        <i class="fas fa-paper-plane"></i> Apply Now
+                    </button>
+                </div>
+
+                <!-- Job 3 -->
+                <div class="job-card-compact">
+                    <span class="job-badge">Full-time</span>
+                    <h3>Transport Coordinator</h3>
+                    <p>Manage fleet scheduling, driver assignments, and transport logistics to ensure timely and
+                        efficient deliveries.</p>
+                    <button class="btn-primary apply-btn"
+                        onclick="openApplyPanel('Transport Coordinator', 'Full-time', ['Bachelor\'s degree in Logistics or related field', 'Minimum 2 years experience in fleet management', 'Strong organizational and communication skills', 'Proficiency in MS Office and logistics software', 'Problem-solving skills and attention to detail'])">
+                        <i class="fas fa-paper-plane"></i> Apply Now
+                    </button>
+                </div>
+
+                <!-- Job 4 -->
+                <div class="job-card-compact">
+                    <span class="job-badge">Full-time</span>
+                    <h3>Site Safety Officer</h3>
+                    <p>Enforce safety policies at job sites, conduct safety audits, and train staff on hazard
+                        prevention.</p>
+                    <button class="btn-primary apply-btn"
+                        onclick="openApplyPanel('Site Safety Officer', 'Full-time', ['NEBOSH or IOSH certification', 'Minimum 3 years experience in construction safety', 'Knowledge of UAE safety regulations', 'Excellent report writing and documentation skills', 'Ability to conduct safety trainings and audits'])">
+                        <i class="fas fa-paper-plane"></i> Apply Now
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HR Contact Panel -->
+    <section class="section" style="padding-top: 0;">
+        <div class="container">
+            <div class="hr-contact-panel">
+                <div class="hr-contact-info">
+                    <h4><i class="fas fa-headset"></i> HR Contact</h4>
+                    <p><strong>HR Department</strong></p>
+                    <p><i class="fas fa-envelope" style="color: var(--primary); margin-right: 8px;"></i>
+                        hr@linxtransport.com</p>
+                    <p><i class="fas fa-phone" style="color: var(--primary); margin-right: 8px;"></i> +971 50 832 5721
+                    </p>
+                    <p style="margin-top: 12px; font-size: 0.88rem; color: var(--gray);">Reach out to us for any career
+                        inquiries. We're happy to help!</p>
+                </div>
+                <div class="hr-contact-logo">
+                    <img src="logo.jpeg" alt="LINX Logo">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Work at LINX -->
+    <section class="section" id="why-work">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Why Work at <span class="highlight">LINX</span></h2>
+                <p class="section-description">Join a team that values growth, safety, and innovation.</p>
+            </div>
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-icon"><i class="fas fa-chart-line"></i></div>
+                    <h3>Career Growth</h3>
+                    <p>Continuous learning and development opportunities to advance your career.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon"><i class="fas fa-hand-holding-usd"></i></div>
+                    <h3>Competitive Pay</h3>
+                    <p>Attractive salary packages with comprehensive benefits.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon"><i class="fas fa-shield-alt"></i></div>
+                    <h3>Safe Environment</h3>
+                    <p>Strong safety culture with proper training and equipment.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon"><i class="fas fa-users"></i></div>
+                    <h3>Team Culture</h3>
+                    <p>A supportive and collaborative work environment where every voice matters.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Apply Panel Overlay (Hidden by default) -->
+    <div class="apply-panel-overlay" id="applyPanelOverlay">
+        <div class="apply-panel">
+            <!-- Left: Requirements -->
+            <div class="apply-panel-requirements" id="applyRequirements">
+                <h3 id="applyJobTitle">Job Title</h3>
+                <span class="job-badge-light" id="applyJobType">Full-time</span>
+                <h4>Requirements</h4>
+                <ul id="applyRequirementsList">
+                    <!-- Requirements populated dynamically -->
+                </ul>
+            </div>
+            <!-- Right: Submit Form -->
+            <div class="apply-panel-form">
+                <button class="apply-panel-close" onclick="closeApplyPanel()">&times;</button>
+                <h3>Submit Your Details</h3>
+                <form id="applyForm" onsubmit="handleApplySubmit(event)">
+                    <div class="form-group">
+                        <input type="text" name="fullName" placeholder="Full Name" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" name="email" placeholder="Email Address" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="tel" name="phone" placeholder="Phone Number" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" name="position" id="applyPosition" placeholder="Position Applied For"
+                            readonly>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" name="experience" placeholder="Years of Experience" required>
+                    </div>
+                    <div class="form-group">
+                        <textarea name="cover" placeholder="Brief cover message (optional)" rows="3"></textarea>
+                    </div>
+                    <button type="submit" class="btn-submit">
+                        <i class="fas fa-paper-plane"></i> Submit Application
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section footer-about">
+                    <h3 class="footer-logo">LINX</h3>
+                    <p class="footer-tagline">General Transporting and Contracting</p>
+                    <p class="footer-description">
+                        Your trusted partner for heavy equipment rental, transportation, and construction
+                        materials across the Gulf region.
+                    </p>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html#home">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="equipment.html">Equipment</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Our Services</h4>
+                    <ul>
+                        <li><a href="services.html">Heavy Equipment Rental</a></li>
+                        <li><a href="services.html">Transportation Services</a></li>
+                        <li><a href="services.html">Water Supply Services</a></li>
+                        <li><a href="services.html">Vehicle Rentals</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section footer-contact">
+                    <h4>Contact Us</h4>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i><span>M44,Musaffah,Abu Dhabi</span></li>
+                        <li><i class="fas fa-phone"></i><span>+971 50 832 5721</span></li>
+                        <li><i class="fas fa-envelope"></i><span>infolinxtransport@gmail.com</span></li>
+                        <li><i class="fas fa-clock"></i><span>Sat - Thu: 8:00 AM - 6:00 PM</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2024 LINX General Transporting and Contracting. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Inquiry Modal -->
+    <div class="modal" id="inquiryModal">
+        <div class="modal-content">
+            <button class="modal-close" id="modalClose">&times;</button>
+            <h2><i class="fas fa-file-invoice"></i> Request a Quote</h2>
+            <form id="quickInquiryForm">
+                <div class="form-group">
+                    <input type="text" name="name" placeholder="Your Name" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" name="email" placeholder="Your Email" required>
+                </div>
+                <div class="form-group">
+                    <input type="tel" name="phone" placeholder="Phone Number" required>
+                </div>
+                <div class="form-group">
+                    <select id="serviceSelect" name="service" required>
+                        <option value="" disabled selected>Select Service Required</option>
+                        <option>Heavy Equipment Rental</option>
+                        <option>Transportation Services</option>
+                        <option>Vehicle Rentals</option>
+                        <option>Water Supply Services</option>
+                        <option>Multiple Services</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <textarea name="message" placeholder="Project Details & Requirements" rows="3"></textarea>
+                </div>
+                <button type="submit" class="btn-submit">
+                    <i class="fas fa-paper-plane"></i> Submit Quote Request
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Cart Modal -->
+    <div class="modal" id="cartModal">
+        <div class="modal-content cart-modal-content">
+            <button class="modal-close" id="cartClose">&times;</button>
+            <h2><i class="fas fa-shopping-cart"></i> Rental Cart</h2>
+            <div id="cartContent"></div>
+            <div class="cart-footer">
+                <div class="cart-total">
+                    <strong>Total: <span id="cartTotal">AED 0.00</span></strong>
+                </div>
+                <div class="cart-actions">
+                    <button class="btn-outline" onclick="rentalCart.closeCart()">
+                        <i class="fas fa-arrow-left"></i> Continue Shopping
+                    </button>
+                    <button class="btn-primary" onclick="checkout()">
+                        <i class="fas fa-check"></i> Proceed to Checkout
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="cart.js"></script>
+    <script src="contact-widget.js"></script>
+    <script src="script.js"></script>
+    <script>
+        // Apply Panel Functions
+        function openApplyPanel(title, type, requirements) {
+            const overlay = document.getElementById('applyPanelOverlay');
+            const jobTitle = document.getElementById('applyJobTitle');
+            const jobType = document.getElementById('applyJobType');
+            const reqList = document.getElementById('applyRequirementsList');
+            const posInput = document.getElementById('applyPosition');
+
+            jobTitle.textContent = title;
+            jobType.textContent = type;
+            posInput.value = title;
+
+            reqList.innerHTML = '';
+            requirements.forEach(req => {
+                const li = document.createElement('li');
+                li.innerHTML = `<i class="fas fa-check-circle"></i> ${req}`;
+                reqList.appendChild(li);
+            });
+
+            overlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeApplyPanel() {
+            const overlay = document.getElementById('applyPanelOverlay');
+            overlay.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Close on overlay click
+        document.getElementById('applyPanelOverlay').addEventListener('click', function (e) {
+            if (e.target === this) closeApplyPanel();
+        });
+
+        function handleApplySubmit(e) {
+            e.preventDefault();
+            const btn = e.target.querySelector('.btn-submit');
+            if (btn) {
+                const originalText = btn.innerHTML;
+                btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Submitting...';
+                btn.disabled = true;
+
+                setTimeout(() => {
+                    alert('Thank you for your application!\n\nOur HR team will review your details and contact you within 5 business days.');
+                    e.target.reset();
+                    btn.innerHTML = originalText;
+                    btn.disabled = false;
+                    closeApplyPanel();
+                }, 1500);
+            }
+        }
+
+        function checkout() {
+            if (!rentalCart || rentalCart.getItemCount() === 0) {
+                alert('Your cart is empty');
+                return;
+            }
+            alert('Checkout functionality would be implemented here.');
+        }
+    </script>
+</body>
+
+</html>

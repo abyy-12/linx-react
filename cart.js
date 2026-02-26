@@ -217,6 +217,9 @@ class RentalCart {
         if (cartModal) {
             console.log('Cart modal found');
             const closeBtn = document.getElementById('cartClose');
+            document.querySelector(".btn-outline").addEventListener("click", function() {
+    rentalCart.closeCart();
+});
             if (closeBtn) {
                 closeBtn.addEventListener('click', () => this.closeCart());
             }
@@ -392,125 +395,6 @@ class RentalCart {
         this.updateCartBadge();
         this.renderCart();
     }
-
-    // Checkout functionality
-    async checkout() {
-        if (!this.cart || this.getItemCount() === 0) {
-            alert('Your cart is empty');
-            return;
-        }
-
-        const checkoutForm = document.getElementById('cartCheckoutForm');
-        const nameInput = document.getElementById('cartCustomerName');
-        const phoneInput = document.getElementById('cartCustomerPhone');
-        const emailInput = document.getElementById('cartCustomerEmail');
-
-        if (!checkoutForm || !nameInput || !phoneInput || !emailInput) {
-            // Fallback for pages without the form yet
-            const cartItemsText = this.cart.map(item =>
-                `- ${item.name} (Qty: ${item.quantity}, Days: ${item.rentalDays})`
-            ).join('\n');
-            alert('Rental Inquiry:\n\n' + cartItemsText + '\n\nPlease use the main homepage for full checkout with contact details.');
-            return;
-        }
-
-        // If form is not visible, show it and return
-        if (checkoutForm.style.display === 'none') {
-            checkoutForm.style.display = 'block';
-            if (nameInput) nameInput.focus();
-
-            // Change button text to confirm
-            const checkoutBtn = document.querySelector('#cartModal .btn-primary');
-            if (checkoutBtn) {
-                checkoutBtn.innerHTML = '<i class="fas fa-paper-plane"></i> Submit Rental Inquiry';
-            }
-            return;
-        }
-
-        const name = nameInput.value.trim();
-        const phone = phoneInput.value.trim();
-        const email = emailInput.value.trim();
-
-        if (!name || !phone || !email) {
-            alert('Please provide your name, phone number, and email.');
-            return;
-        }
-
-        // Simple email validation
-        if (!email.includes('@') || !email.includes('.')) {
-            alert('Please enter a valid email address.');
-            return;
-        }
-
-        // Change button state
-        const checkoutBtn = document.querySelector('#cartModal .btn-primary');
-        const originalBtnHtml = checkoutBtn ? checkoutBtn.innerHTML : '';
-        if (checkoutBtn) {
-            checkoutBtn.disabled = true;
-            checkoutBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Submitting...';
-        }
-
-        // Format cart items for the message
-        const cartItemsText = this.cart.map(item =>
-            `- ${item.name} (Qty: ${item.quantity}, Days: ${item.rentalDays}, Dates: ${item.startDate} to ${item.endDate})`
-        ).join('\n');
-
-        const message = `Rental Inquiry from Cart:\n\n${cartItemsText}`;
-
-        // Extract detailed info for admin columns
-        const equipmentNames = this.cart.map(item => `${item.name} (x${item.quantity})`).join(', ');
-
-        // Find overall start and end dates
-        const startDates = this.cart.map(item => new Date(item.startDate));
-        const endDates = this.cart.map(item => new Date(item.endDate));
-
-        const minStartDate = new Date(Math.min(...startDates)).toISOString().split('T')[0];
-        const maxEndDate = new Date(Math.max(...endDates)).toISOString().split('T')[0];
-
-        // Prepare form data
-        const formData = new FormData();
-        formData.append('name', name);
-        formData.append('email', email);
-        formData.append('phone', phone);
-        formData.append('service', 'Cart Rental Inquiry');
-        formData.append('message', message);
-        formData.append('equipment_list', equipmentNames);
-        formData.append('start_date', minStartDate);
-        formData.append('end_date', maxEndDate);
-
-        try {
-            const response = await fetch('submit_quote.php', {
-                method: 'POST',
-                body: formData
-            });
-
-            const result = await response.json();
-
-            if (result.success) {
-                alert('Your rental inquiry has been submitted successfully! We will contact you soon.');
-                this.clearCart();
-                this.closeCart();
-
-                // Reset form for next time
-                checkoutForm.style.display = 'none';
-                nameInput.value = '';
-                phoneInput.value = '';
-                emailInput.value = '';
-                if (checkoutBtn) checkoutBtn.innerHTML = '<i class="fas fa-check"></i> Proceed to Checkout';
-            } else {
-                alert('Error: ' + result.message);
-            }
-        } catch (error) {
-            console.error('Error submitting inquiry:', error);
-            alert('There was an error submitting your request. Please try again.');
-        } finally {
-            if (checkoutBtn) {
-                checkoutBtn.disabled = false;
-                // The text is already reset in success, but if failure, we might want to reset it too
-                // or keep it as "Submit" for retry.
-            }
-        }
-    }
 }
 
 // Initialize cart when DOM is ready
@@ -540,6 +424,4 @@ function addToCart(itemData) {
 // Make cart functions globally accessible
 window.rentalCart = rentalCart;
 window.addToCart = addToCart;
-window.checkout = () => rentalCart.checkout();
-
 

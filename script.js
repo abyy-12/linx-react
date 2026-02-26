@@ -13,107 +13,77 @@ const ctaQuoteBtn = document.getElementById('ctaQuoteBtn');
 const searchSuggestions = document.getElementById('searchSuggestions');
 const contactForm = document.getElementById('contactForm');
 
-// Search suggestions data
+// Search suggestions data - UPDATED WITH NEW EQUIPMENT
 const searchData = {
     equipment: [
-        'Excavators',
-        'Bulldozers',
-        'Cranes',
-        'Loaders',
-        'Dump Trucks',
-        'Compactors',
-        'Backhoe Loaders'
+        'Mobile Cranes',
+        'Forklifts',
+        'Manlifts (Scissor & Boom Lifts)',
+        'Spider Lifts',
+        'Boom Trucks (Hiab)',
+        'Bobcats',
+        'Skid Steer Loaders',
+        'Wheel Loaders',
+        'Backhoe Loaders',
+        'Graders',
+        'Rollers & Compactors'
+    ],
+    transport: [
+        'Flatbed Trailers',
+        'Low-Bed Trailers',
+        'Heavy-Duty Trailers',
+        'Large-Capacity Tipper Trucks',
+        'Sweet Water Supply',
+        'Salt Water Supply',
+        'Irrigation Water Supply',
+        'Drainage Water Removal'
     ],
     vehicles: [
-        'Mini Truck',
-        'Pickup Vehicle',
-        'Tipper Truck',
-        'Dumper Truck',
-        'Trailer Truck',
-        'Rental Vehicles'
-    ],
-    materials: [
-        'Gutch Sand',
-        'Gravel',
-        'Aggregates',
-        'Road Base Materials',
-        'Construction Sand',
-        'Construction Materials'
+        'Vehicle Rentals',
+        'Staff Transportation',
+        'Passenger Cars',
+        'SUVs',
+        'Minibuses',
+        'Coasters'
     ],
     services: [
-        'Equipment Rental',
+        'Heavy Equipment Rental',
         'Transportation Services',
-        'Materials Supply',
-        'Waste Water Transport',
-        'Logistics Solutions'
-    ],
-    brands: [
-        'Caterpillar',
-        'Komatsu',
-        'Volvo',
-        'JCB',
-        'Liebherr',
-        'SANY'
+        'Water Supply Services',
+        'Staff Transportation',
+        'Vehicle Rentals'
     ]
 };
 
-// Category catalog data - UPDATED WITH DEDICATED CATEGORY PAGES
+// Category catalog data - UPDATED TO MATCH ACTUAL EQUIPMENT
 const categoryCatalog = {
-    aerial: {
-        name: 'Aerial Work Platforms',
-        icon: 'fa-up-down-left-right',
-        keywords: ['aerial', 'boom lift', 'scissor lift', 'manlift', 'access', 'crane', 'lifting'],
-        filter: 'aerial-work-platforms',
-        page: 'aerial-work-platforms.html'
-    },
-    earth: {
-        name: 'Earth Moving',
-        icon: 'fa-mountain',
-        keywords: ['earth', 'earth moving', 'earthworks', 'dozer', 'grader', 'excavator', 'bulldozer'],
-        filter: 'earth-moving',
-        page: 'earth-moving.html'
-    },
-    construction: {
-        name: 'Construction Equipment',
+    heavyEquipment: {
+        name: 'Heavy Equipment',
         icon: 'fa-helmet-safety',
-        keywords: ['construction equipment', 'site plant', 'general construction'],
-        filter: 'construction-equipment',
-        page: 'construction-equipment.html'
+        keywords: ['heavy equipment', 'crane', 'forklift', 'manlift', 'loader', 'grader', 'roller', 'bobcat'],
+        filter: 'heavy-equipment',
+        page: 'equipment.html?filter=heavy-equipment'
     },
-    concrete: {
-        name: 'Concrete & Masonry',
-        icon: 'fa-border-all',
-        keywords: ['concrete', 'masonry', 'cement', 'mixers', 'compactor'],
-        filter: 'concrete-masonry',
-        page: 'concrete-masonry.html'
-    },
-    power: {
-        name: 'Power & HVAC',
-        icon: 'fa-bolt',
-        keywords: ['power', 'generator', 'hvac', 'chiller', 'ac'],
-        filter: 'power-hvac',
-        page: 'power-hvac.html'
-    },
-    compaction: {
-        name: 'Compaction & Others',
-        icon: 'fa-compact-disc',
-        keywords: ['compaction', 'roller', 'rammer', 'plate', 'other', 'compactor'],
-        filter: 'compaction-others',
-        page: 'compaction-others.html'
-    },
-    materials: {
-        name: 'Construction Materials',
-        icon: 'fa-cubes',
-        keywords: ['materials', 'sand', 'aggregate', 'gravel', 'gutch', 'construction materials', 'road base'],
-        filter: 'construction-materials',
-        page: 'construction-materials.html'
-    },
-    vehicles: {
-        name: 'Rental Vehicles',
+    transport: {
+        name: 'Transport Services',
         icon: 'fa-truck-moving',
-        keywords: ['vehicles', 'rental vehicles', 'truck', 'bus', 'transport', 'dump truck', 'mini truck', 'pickup', 'tipper', 'trailer'],
-        filter: 'rental-vehicles',
-        page: 'rental-vehicles.html'
+        keywords: ['transport', 'trailer', 'tipper', 'water supply', 'flatbed', 'low-bed', 'drainage'],
+        filter: 'transport',
+        page: 'equipment.html?filter=transport'
+    },
+    vehicleRental: {
+        name: 'Vehicle Rentals',
+        icon: 'fa-car-alt',
+        keywords: ['vehicle', 'car', 'suv', 'pickup', 'rental'],
+        filter: 'vehicle-rental',
+        page: 'equipment.html?filter=vehicle-rental'
+    },
+    staffTransport: {
+        name: 'Staff Transportation',
+        icon: 'fa-users',
+        keywords: ['staff', 'bus', 'minibus', 'coaster', 'passenger'],
+        filter: 'staff-transport',
+        page: 'equipment.html?filter=staff-transport'
     }
 };
 
@@ -224,7 +194,7 @@ function setupEventListeners() {
 
     // Close suggestions when clicking outside
     document.addEventListener('click', (e) => {
-        if (searchSuggestions && !e.target.closest('.hero-search-container') && !e.target.closest('.search-suggestions')) {
+        if (searchSuggestions && !e.target.closest('.search-section') && !e.target.closest('.search-suggestions') && !e.target.closest('.hero-search-container') && !e.target.closest('.search-suggestions-modern')) {
             hideSearchSuggestions();
         }
     });
@@ -330,10 +300,7 @@ function setupScrollAnimations() {
 // Search Functions
 function showSearchSuggestions() {
     if (!searchSuggestions) return;
-
-    const suggestions = generateSuggestions();
-    renderSuggestions(suggestions);
-    searchSuggestions.classList.add('active');
+    // Don't show suggestions on focus alone — wait for first letter
 }
 
 function hideSearchSuggestions() {
@@ -347,7 +314,7 @@ function handleSearchInput(e) {
     if (query.length > 0) {
         filterSuggestions(query);
     } else {
-        showSearchSuggestions();
+        hideSearchSuggestions();
     }
 }
 
@@ -378,9 +345,21 @@ function generateSuggestions() {
         searchData.equipment.forEach(item => {
             suggestions.push({
                 text: item,
-                category: 'Equipment',
+                category: 'Heavy Equipment',
                 icon: 'fas fa-tools',
                 type: 'equipment'
+            });
+        });
+    }
+
+    // Add transport
+    if (searchData.transport) {
+        searchData.transport.forEach(item => {
+            suggestions.push({
+                text: item,
+                category: 'Transport',
+                icon: 'fas fa-truck-moving',
+                type: 'transport'
             });
         });
     }
@@ -391,20 +370,8 @@ function generateSuggestions() {
             suggestions.push({
                 text: item,
                 category: 'Vehicles',
-                icon: 'fas fa-truck-moving',
+                icon: 'fas fa-car',
                 type: 'vehicles'
-            });
-        });
-    }
-
-    // Add materials
-    if (searchData.materials) {
-        searchData.materials.forEach(item => {
-            suggestions.push({
-                text: item,
-                category: 'Materials',
-                icon: 'fas fa-cubes',
-                type: 'materials'
             });
         });
     }
@@ -421,18 +388,6 @@ function generateSuggestions() {
         });
     }
 
-    // Add brands
-    if (searchData.brands) {
-        searchData.brands.forEach(item => {
-            suggestions.push({
-                text: item,
-                category: 'Brand',
-                icon: 'fas fa-tag',
-                type: 'brand'
-            });
-        });
-    }
-
     return suggestions;
 }
 
@@ -441,13 +396,16 @@ function renderSuggestions(suggestions) {
 
     searchSuggestions.innerHTML = '';
 
+    // Use modern class if the modern container exists
+    const isModern = searchSuggestions.classList.contains('search-suggestions-modern') || searchSuggestions.id === 'searchSuggestions';
+
     suggestions.forEach(suggestion => {
         const item = document.createElement('div');
-        item.className = 'search-suggestion-item';
+        item.className = isModern ? 'search-suggestion-item-modern' : 'search-suggestion-item';
         item.innerHTML = `
             <i class="${suggestion.icon}"></i>
-            <span class="suggestion-text">${suggestion.text}</span>
-            <span class="suggestion-category">${suggestion.category}</span>
+            <span class="${isModern ? 'suggestion-text-modern' : 'suggestion-text'}">${suggestion.text}</span>
+            <span class="${isModern ? 'suggestion-category-modern' : 'suggestion-category'}">${suggestion.category}</span>
         `;
 
         item.addEventListener('click', () => {
@@ -550,135 +508,122 @@ function closeInquiryModal() {
     }
 }
 
-// Form Submission (Quote Requests)
+// Form Submission
 function handleFormSubmit(e) {
     e.preventDefault();
 
+    // Show loading state
     const submitBtn = e.target.querySelector('.btn-submit');
     if (submitBtn) {
         const originalText = submitBtn.innerHTML;
         submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
         submitBtn.disabled = true;
 
-        const formData = new FormData(e.target);
+        // Simulate API call
+        setTimeout(() => {
+            // Success
+            alert('Thank you for your inquiry!\n\nOur team will contact you within 24 hours.');
 
-        fetch('submit_quote.php', {
-            method: 'POST',
-            body: formData
-        })
-            .then(response => response.json())
-            .then(data => {
-                if (data.success) {
-                    alert('Thank you for your inquiry!\n\nOur team will contact you within 24 hours.');
-                    e.target.reset();
-                    if (e.target === quickInquiryForm) {
-                        closeInquiryModal();
-                    }
-                } else {
-                    alert('Error: ' + data.message);
-                }
-            })
-            .catch(error => {
-                console.error('Error:', error);
-                alert('An error occurred. Please try again.');
-            })
-            .finally(() => {
-                submitBtn.innerHTML = originalText;
-                submitBtn.disabled = false;
-            });
+            // Reset form
+            e.target.reset();
+
+            // Reset button
+            submitBtn.innerHTML = originalText;
+            submitBtn.disabled = false;
+
+            // Close modal if it's the inquiry modal
+            if (e.target === quickInquiryForm) {
+                closeInquiryModal();
+            }
+        }, 1500);
     }
 }
 
-// Contact Page Form Submission
+// Contact Page Form Submission with Basic Validation
 function handleContactFormSubmit(e) {
     e.preventDefault();
 
     const form = e.target;
+    const nameInput = form.querySelector('input[name="name"]');
+    const emailInput = form.querySelector('input[name="email"]');
+    const phoneInput = form.querySelector('input[name="phone"]');
+    const messageInput = form.querySelector('textarea[name="message"]');
+    const successBox = document.getElementById('contactSuccess');
     const submitBtn = form.querySelector('.btn-submit');
-    const originalBtnContent = submitBtn ? submitBtn.innerHTML : '';
 
-    // Clear previous success messages
-    const existingSuccess = form.parentNode.querySelector('.form-success');
-    if (existingSuccess) existingSuccess.remove();
-
-    // Helper functions for validation
-    function showFieldError(input, message) {
-        let errorEl = input.parentElement.querySelector('.field-error');
-        if (!errorEl) {
-            errorEl = document.createElement('small');
-            errorEl.className = 'field-error';
-            input.parentElement.appendChild(errorEl);
-        }
-        errorEl.textContent = message;
-        input.classList.add('error');
-    }
-
-    function clearFieldError(input) {
-        const errorEl = input.parentElement.querySelector('.field-error');
-        if (errorEl) {
-            errorEl.textContent = '';
-        }
-        input.classList.remove('error');
-    }
-
-    // Validate form
-    let isValid = true;
-    const inputs = form.querySelectorAll('input[required], textarea[required]');
-
-    inputs.forEach(input => {
-        if (!input.value.trim()) {
-            isValid = false;
-            showFieldError(input, 'This field is required');
-        } else {
-            clearFieldError(input);
-            if (input.type === 'email') {
-                const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-                if (!emailPattern.test(input.value.trim())) {
-                    isValid = false;
-                    showFieldError(input, 'Please enter a valid email address.');
-                }
-            }
-        }
+    // Clear previous errors
+    form.querySelectorAll('.field-error').forEach(el => {
+        el.textContent = '';
     });
+    if (successBox) {
+        successBox.textContent = '';
+        successBox.classList.remove('show');
+    }
 
-    if (isValid) {
-        if (submitBtn) {
-            submitBtn.disabled = true;
-            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+    let hasError = false;
+
+    if (!nameInput.value.trim()) {
+        const errorEl = nameInput.parentElement.querySelector('.field-error');
+        if (errorEl) errorEl.textContent = 'Please enter your full name.';
+        hasError = true;
+    }
+
+    const emailValue = emailInput.value.trim();
+    if (!emailValue) {
+        const errorEl = emailInput.parentElement.querySelector('.field-error');
+        if (errorEl) errorEl.textContent = 'Please enter your email address.';
+        hasError = true;
+    } else {
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailPattern.test(emailValue)) {
+            const errorEl = emailInput.parentElement.querySelector('.field-error');
+            if (errorEl) errorEl.textContent = 'Please enter a valid email address.';
+            hasError = true;
         }
+    }
 
-        const formData = new FormData(form);
+    const phoneValue = phoneInput.value.trim();
+    if (!phoneValue) {
+        const errorEl = phoneInput.parentElement.querySelector('.field-error');
+        if (errorEl) errorEl.textContent = 'Please enter your phone number.';
+        hasError = true;
+    } else {
+        const phonePattern = /^[0-9+\-\s()]{6,}$/;
+        if (!phonePattern.test(phoneValue)) {
+            const errorEl = phoneInput.parentElement.querySelector('.field-error');
+            if (errorEl) errorEl.textContent = 'Please enter a valid phone number.';
+            hasError = true;
+        }
+    }
 
-        fetch('submit_contact.php', {
-            method: 'POST',
-            body: formData
-        })
-            .then(response => response.json())
-            .then(data => {
-                if (data.success) {
-                    const successDiv = document.createElement('div');
-                    successDiv.className = 'form-success show';
-                    successDiv.innerHTML = '<i class="fas fa-check-circle"></i> Thank you! Your message has been sent successfully.';
-                    form.parentNode.insertBefore(successDiv, form);
-                    form.reset();
-                    setTimeout(() => {
-                        successDiv.classList.remove('show');
-                        setTimeout(() => successDiv.remove(), 500);
-                    }, 5000);
-                } else {
-                    alert('Error: ' + data.message);
-                }
-            })
-            .catch(error => {
-                console.error('Error:', error);
-                alert('An error occurred. Please try again.');
-            })
-            .finally(() => {
-                if (submitBtn) {
-                    submitBtn.disabled = false;
-                    submitBtn.innerHTML = originalBtnContent;
-                }
-            });
+    if (!messageInput.value.trim()) {
+        const errorEl = messageInput.parentElement.querySelector('.field-error');
+        if (errorEl) errorEl.textContent = 'Please describe your project or inquiry.';
+        hasError = true;
+    }
+
+    if (hasError) {
+        return;
+    }
+
+    if (submitBtn) {
+        const originalText = submitBtn.innerHTML;
+        submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+        submitBtn.disabled = true;
+
+        setTimeout(() => {
+            form.reset();
+
+            if (submitBtn) {
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+            }
+
+            if (successBox) {
+                successBox.textContent = 'Thank you for reaching out. Our team will contact you within 24 hours.';
+                successBox.classList.add('show');
+            }
+        }, 1200);
     }
 }
 

@@ -215,6 +215,43 @@
         </div>
     </div>
 
+    <!-- HR Contact Section -->
+    <section class="hr-contact-section" style="padding: 50px 0; background: #f8f9fa;">
+        <div class="container">
+            <div class="hr-contact-card"
+                style="display: flex; align-items: center; justify-content: space-between; background: linear-gradient(135deg, #06265B 0%, #0a3a7a 100%); border-radius: 16px; padding: 40px 50px; box-shadow: 0 15px 40px rgba(6, 38, 91, 0.25); gap: 40px;">
+                <div style="flex: 1;">
+                    <h3
+                        style="font-family: 'Montserrat', sans-serif; font-size: 1.6rem; font-weight: 700; color: #fff; margin-bottom: 6px;">
+                        HR Contact</h3>
+                    <p
+                        style="color: rgba(255,255,255,0.6); font-size: 0.9rem; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 24px;">
+                        HR Department</p>
+                    <div style="display: flex; flex-direction: column; gap: 14px;">
+                        <a href="mailto:hr@linxtransport.com"
+                            style="display: flex; align-items: center; gap: 12px; color: rgba(255,255,255,0.9); text-decoration: none; font-size: 1rem; transition: all 0.3s;">
+                            <i class="fas fa-envelope"
+                                style="font-size: 1.1rem; color: #A01516; width: 36px; height: 36px; background: rgba(255,255,255,0.1); border-radius: 8px; display: flex; align-items: center; justify-content: center;"></i>
+                            hr@linxtransport.com
+                        </a>
+                        <a href="tel:+971508325721"
+                            style="display: flex; align-items: center; gap: 12px; color: rgba(255,255,255,0.9); text-decoration: none; font-size: 1rem; transition: all 0.3s;">
+                            <i class="fas fa-phone"
+                                style="font-size: 1.1rem; color: #A01516; width: 36px; height: 36px; background: rgba(255,255,255,0.1); border-radius: 8px; display: flex; align-items: center; justify-content: center;"></i>
+                            +971 50 832 5721
+                        </a>
+                    </div>
+                    <p style="color: rgba(255,255,255,0.5); font-size: 0.88rem; margin-top: 20px; line-height: 1.6;">
+                        Reach out to us for any career inquiries. We're happy to help!</p>
+                </div>
+                <div style="flex-shrink: 0;">
+                    <img src="logo.jpeg" alt="LINX Logo"
+                        style="height: 80px; width: auto; border-radius: 8px; background: #fff; padding: 10px; box-shadow: 0 4px 20px rgba(0,0,0,0.2);">
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- Footer -->
     <footer class="footer">
         <div class="container">
@@ -326,87 +363,7 @@
     <script src="cart.js"></script>
     <script src="contact-widget.js"></script>
     <script src="script.js"></script>
-    <script>
-        // Apply Panel Functions
-        function openApplyPanel(title, type, requirements) {
-            const overlay = document.getElementById('applyPanelOverlay');
-            const jobTitle = document.getElementById('applyJobTitle');
-            const jobType = document.getElementById('applyJobType');
-            const reqList = document.getElementById('applyRequirementsList');
-            const posInput = document.getElementById('applyPosition');
 
-            jobTitle.textContent = title;
-            jobType.textContent = type;
-            posInput.value = title;
-
-            reqList.innerHTML = '';
-            requirements.forEach(req => {
-                const li = document.createElement('li');
-                li.innerHTML = `<i class="fas fa-check-circle"></i> ${req}`;
-                reqList.appendChild(li);
-            });
-
-            overlay.classList.add('active');
-            document.body.style.overflow = 'hidden';
-        }
-
-        function closeApplyPanel() {
-            const overlay = document.getElementById('applyPanelOverlay');
-            overlay.classList.remove('active');
-            document.body.style.overflow = 'auto';
-        }
-
-        // Close on overlay click
-        document.getElementById('applyPanelOverlay').addEventListener('click', function (e) {
-            if (e.target === this) closeApplyPanel();
-        });
-
-        function handleApplySubmit(e) {
-            e.preventDefault();
-            const btn = e.target.querySelector('.btn-submit');
-            if (btn) {
-                const originalText = btn.innerHTML;
-                btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Submitting...';
-                btn.disabled = true;
-
-                const formData = new FormData(e.target);
-                // Map form field names to what the backend expects
-                const apiData = new FormData();
-                apiData.append('full_name', formData.get('fullName') || '');
-                apiData.append('email', formData.get('email') || '');
-                apiData.append('phone', formData.get('phone') || '');
-                apiData.append('position', formData.get('position') || '');
-                apiData.append('experience', formData.get('experience') || '');
-                apiData.append('cover_letter', formData.get('cover') || '');
-
-                fetch('/api/career', {
-                    method: 'POST',
-                    body: apiData
-                })
-                    .then(response => response.json())
-                    .then(data => {
-                        console.log('[Career Form] Response:', data);
-                        if (data.success) {
-                            alert('Thank you for your application!\n\nOur HR team will review your details and contact you within 5 business days.');
-                            e.target.reset();
-                            closeApplyPanel();
-                        } else {
-                            alert('Error: ' + (data.message || 'Something went wrong'));
-                        }
-                    })
-                    .catch(error => {
-                        console.error('[Career Form] Error:', error);
-                        alert('An error occurred. Please try again.');
-                    })
-                    .finally(() => {
-                        btn.innerHTML = originalText;
-                        btn.disabled = false;
-                    });
-            }
-        }
-
-        // checkout() is now handled by cart.js
-    </script>
 </body>
 
 </html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Career Applications - LINX Admin</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <%- include('partials/admin-styles') %>
+</head>
+
+<body>
+    <%- include('partials/sidebar') %>
+
+        <div class="main-content">
+            <div class="top-bar">
+                <h1><i class="fas fa-briefcase"></i> Career Applications</h1>
+                <a href="/admin/dashboard" class="back-link"><i class="fas fa-arrow-left"></i> Back</a>
+            </div>
+
+            <div class="content-card">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Position</th>
+                            <th>Experience</th>
+                            <th>Date</th>
+                            <th>Resume</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% applications.forEach(app=> { %>
+                            <tr>
+                                <td>
+                                    <%= app.full_name %>
+                                </td>
+                                <td>
+                                    <%= app.position %>
+                                </td>
+                                <td>
+                                    <%= app.experience %>
+                                </td>
+                                <td>
+                                    <%= new Date(app.created_at).toLocaleDateString('en-US', {month:'short',
+                                        day:'numeric', year:'numeric'}) %>
+                                </td>
+                                <td>
+                                    <% if(app.resume_path) { %>
+                                        <a href="/<%= app.resume_path %>" target="_blank"><i
+                                                class="fas fa-file-pdf"></i> View</a>
+                                        <% } else { %>
+                                            No Resume
+                                            <% } %>
+                                </td>
+                                <td>
+                                    <form method="POST" action="/admin/careers/update-status">
+                                        <input type="hidden" name="id" value="<%= app.id %>">
+                                        <select name="status" class="status-select status-<%= app.status %>"
+                                            onchange="this.form.submit()">
+                                            <option value="new" <%=app.status==='new' ? 'selected' : '' %>>New</option>
+                                            <option value="reviewed" <%=app.status==='reviewed' ? 'selected' : '' %>
+                                                >Reviewed</option>
+                                            <option value="contacted" <%=app.status==='contacted' ? 'selected' : '' %>
+                                                >Contacted</option>
+                                            <option value="archived" <%=app.status==='archived' ? 'selected' : '' %>
+                                                >Archived</option>
+                                        </select>
+                                        <input type="hidden" name="update_status" value="1">
+                                    </form>
+                                </td>
+                            </tr>
+                            <% }); %>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+</body>
+
+</html>

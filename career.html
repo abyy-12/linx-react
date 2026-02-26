@@ -369,13 +369,39 @@
                 btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Submitting...';
                 btn.disabled = true;
 
-                setTimeout(() => {
-                    alert('Thank you for your application!\n\nOur HR team will review your details and contact you within 5 business days.');
-                    e.target.reset();
-                    btn.innerHTML = originalText;
-                    btn.disabled = false;
-                    closeApplyPanel();
-                }, 1500);
+                const formData = new FormData(e.target);
+                // Map form field names to what the backend expects
+                const apiData = new FormData();
+                apiData.append('full_name', formData.get('fullName') || '');
+                apiData.append('email', formData.get('email') || '');
+                apiData.append('phone', formData.get('phone') || '');
+                apiData.append('position', formData.get('position') || '');
+                apiData.append('experience', formData.get('experience') || '');
+                apiData.append('cover_letter', formData.get('cover') || '');
+
+                fetch('/api/career', {
+                    method: 'POST',
+                    body: apiData
+                })
+                    .then(response => response.json())
+                    .then(data => {
+                        console.log('[Career Form] Response:', data);
+                        if (data.success) {
+                            alert('Thank you for your application!\n\nOur HR team will review your details and contact you within 5 business days.');
+                            e.target.reset();
+                            closeApplyPanel();
+                        } else {
+                            alert('Error: ' + (data.message || 'Something went wrong'));
+                        }
+                    })
+                    .catch(error => {
+                        console.error('[Career Form] Error:', error);
+                        alert('An error occurred. Please try again.');
+                    })
+                    .finally(() => {
+                        btn.innerHTML = originalText;
+                        btn.disabled = false;
+                    });
             }
         }
 

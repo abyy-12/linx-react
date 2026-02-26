@@ -508,34 +508,43 @@ function closeInquiryModal() {
     }
 }
 
-// Form Submission
+// Form Submission - Quote/Inquiry form
 function handleFormSubmit(e) {
     e.preventDefault();
 
-    // Show loading state
     const submitBtn = e.target.querySelector('.btn-submit');
     if (submitBtn) {
         const originalText = submitBtn.innerHTML;
         submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
         submitBtn.disabled = true;
 
-        // Simulate API call
-        setTimeout(() => {
-            // Success
-            alert('Thank you for your inquiry!\n\nOur team will contact you within 24 hours.');
+        const formData = new FormData(e.target);
 
-            // Reset form
-            e.target.reset();
-
-            // Reset button
-            submitBtn.innerHTML = originalText;
-            submitBtn.disabled = false;
-
-            // Close modal if it's the inquiry modal
-            if (e.target === quickInquiryForm) {
-                closeInquiryModal();
-            }
-        }, 1500);
+        fetch('/api/quote', {
+            method: 'POST',
+            body: formData
+        })
+            .then(response => response.json())
+            .then(data => {
+                console.log('[Quote Form] Response:', data);
+                if (data.success) {
+                    alert('Thank you for your inquiry!\n\nOur team will contact you within 24 hours.');
+                    e.target.reset();
+                    if (e.target === quickInquiryForm) {
+                        closeInquiryModal();
+                    }
+                } else {
+                    alert('Error: ' + (data.message || 'Something went wrong'));
+                }
+            })
+            .catch(error => {
+                console.error('[Quote Form] Error:', error);
+                alert('An error occurred. Please try again.');
+            })
+            .finally(() => {
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+            });
     }
 }
 
@@ -611,19 +620,33 @@ function handleContactFormSubmit(e) {
         submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
         submitBtn.disabled = true;
 
-        setTimeout(() => {
-            form.reset();
+        const formData = new FormData(form);
 
-            if (submitBtn) {
+        fetch('/api/contact', {
+            method: 'POST',
+            body: formData
+        })
+            .then(response => response.json())
+            .then(data => {
+                console.log('[Contact Form] Response:', data);
+                if (data.success) {
+                    form.reset();
+                    if (successBox) {
+                        successBox.textContent = 'Thank you for reaching out. Our team will contact you within 24 hours.';
+                        successBox.classList.add('show');
+                    }
+                } else {
+                    alert('Error: ' + (data.message || 'Something went wrong'));
+                }
+            })
+            .catch(error => {
+                console.error('[Contact Form] Error:', error);
+                alert('An error occurred. Please try again.');
+            })
+            .finally(() => {
                 submitBtn.innerHTML = originalText;
                 submitBtn.disabled = false;
-            }
-
-            if (successBox) {
-                successBox.textContent = 'Thank you for reaching out. Our team will contact you within 24 hours.';
-                successBox.classList.add('show');
-            }
-        }, 1200);
+            });
     }
 }
 

@@ -12,10 +12,10 @@ app.use(cors());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(session({
-    secret: 'linx-admin-secret-key-2024',
-    resave: false,
-    saveUninitialized: false,
-    cookie: { maxAge: 24 * 60 * 60 * 1000 } // 24 hours
+  secret: 'linx-admin-secret-key-2024',
+  resave: false,
+  saveUninitialized: false,
+  cookie: { maxAge: 24 * 60 * 60 * 1000 } // 24 hours
 }));
 
 // --- View engine (EJS for admin panel) ---
@@ -33,8 +33,9 @@ app.use('/api', apiRoutes);
 const adminRoutes = require('./routes/admin');
 app.use('/admin', adminRoutes);
 
-// --- Start server ---
-app.listen(PORT, () => {
+// --- Start server (only when running locally, not on Vercel) ---
+if (!process.env.VERCEL) {
+  app.listen(PORT, () => {
     console.log(`
   ╔══════════════════════════════════════════╗
   ║     LINX Equipment Rental Server         ║
@@ -45,4 +46,8 @@ app.listen(PORT, () => {
   ║  Press Ctrl+C to stop                    ║
   ╚══════════════════════════════════════════╝
   `);
-});
+  });
+}
+
+// Export for Vercel serverless
+module.exports = app;

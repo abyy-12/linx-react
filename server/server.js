@@ -12,10 +12,13 @@ app.use(cors());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(session({
-  secret: 'linx-admin-secret-key-2024',
+  secret: process.env.SESSION_SECRET || 'linx-admin-secret-key-2024',
   resave: false,
   saveUninitialized: false,
-  cookie: { maxAge: 24 * 60 * 60 * 1000 } // 24 hours
+  cookie: {
+    maxAge: 24 * 60 * 60 * 1000, // 24 hours
+    secure: process.env.VERCEL ? true : false
+  }
 }));
 
 // --- View engine (EJS for admin panel) ---

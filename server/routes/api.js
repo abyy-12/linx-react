@@ -6,7 +6,9 @@ const fs = require('fs');
 const pool = require('../db');
 
 // --- Multer config for resume uploads ---
-const uploadDir = path.join(__dirname, '..', '..', 'public', 'uploads', 'resumes');
+const uploadDir = process.env.VERCEL
+    ? '/tmp/uploads/resumes'
+    : path.join(__dirname, '..', '..', 'public', 'uploads', 'resumes');
 if (!fs.existsSync(uploadDir)) {
     fs.mkdirSync(uploadDir, { recursive: true });
 }

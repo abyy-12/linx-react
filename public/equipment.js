@@ -35,7 +35,7 @@ const equipmentItems = [
         brand: 'Various',
         description: 'Heavy-duty mobile cranes for lifting operations on construction sites, available in multiple capacities from 25T to 200T.',
         specs: { capacity: '25-200T', boom: 'Up to 60m', drive: '6x6' },
-        image: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=800&q=80',
+        image: '',
         price: 5000
     },
     {
@@ -45,7 +45,7 @@ const equipmentItems = [
         brand: 'Various',
         description: 'Industrial forklifts for material handling, warehouse operations, and construction site logistics.',
         specs: { capacity: '2.5-10T', power: '60-120 HP', lift: '3-6m' },
-        image: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=800&q=80',
+        image: '',
         price: 800
     },
     {
@@ -55,7 +55,7 @@ const equipmentItems = [
         brand: 'Various',
         description: 'Scissor lifts and boom lifts for elevated work access, maintenance, and construction at height.',
         specs: { height: '12-40m', capacity: '200-450 kg', type: 'Scissor/Boom' },
-        image: 'https://images.unsplash.com/photo-1581094794329-c8112c4e5190?auto=format&fit=crop&w=800&q=80',
+        image: '',
         price: 1200
     },
     {
@@ -65,8 +65,7 @@ const equipmentItems = [
         brand: 'Various',
         description: 'Compact tracked spider lifts for accessing confined spaces and indoor/outdoor elevated work.',
         specs: { height: '15-52m', weight: '2-5T', tracks: 'Rubber' },
-        image: 'https://images.unsplash.com/photo-1621905252507-b35492cc74b4?auto=format&fit=crop&w=800&q=80',
-        price: 1500
+        image: '',
     },
     {
         id: 5,
@@ -256,11 +255,11 @@ const equipmentItems = [
     // ===== STAFF TRANSPORTATION =====
     {
         id: 23,
-        name: 'Minibuses',
+        name: 'Vans',
         category: 'staff-transport',
         brand: 'Various',
         description: 'Comfortable AC minibuses for daily staff pickup and drop-off services. Seats 15-30 passengers.',
-        specs: { seats: '15-30', ac: 'Yes', type: 'Minibus' },
+        specs: { seats: '13-15', ac: 'Yes', type: 'Minibus' },
         image: 'https://images.unsplash.com/photo-1521295121783-8a321d551ad2?auto=format&fit=crop&w=800&q=80',
         price: 600
     },

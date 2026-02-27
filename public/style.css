@@ -491,7 +491,7 @@ h4 {
     width: 100%;
     z-index: 1000;
     transition: var(--transition);
-    height: 70px;
+    height: 100px;
 }
 
 .nav-container {
@@ -509,7 +509,7 @@ h4 {
 }
 
 .custom-logo {
-    height: 90px;
+    height: 60px;
     width: auto;
     animation: none !important;
     transform: none !important;
@@ -3082,7 +3082,7 @@ h4 {
 }
 
 .footer-tagline {
-    color: var(--primary);
+    color: var(--white);
     font-weight: 600;
     margin-bottom: 15px;
     font-size: 1.1rem;
@@ -3138,7 +3138,7 @@ h4 {
 .footer-bottom {
     text-align: center;
     padding-top: 30px;
-    border-top: 1px solid rgba(220, 38, 38, 0.1);
+    border-top: 1px solid rgba(230, 225, 225, 0.1);
     color: var(--light-gray);
     font-size: 0.9rem;
     opacity: 0.7;

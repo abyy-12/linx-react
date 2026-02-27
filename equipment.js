@@ -248,7 +248,7 @@ const equipmentItems = [
         category: 'vehicle-rental',
         brand: 'Various',
         description: 'Reliable pickup trucks for site logistics, tool transport, and light cargo delivery.',
-        specs: { capacity: '1T', seats: '2-5', type: 'Pickup' },
+        specs: { capacity: '1T', seats: '2-5', Fuel: 'petrol/diesel' },
         image: 'https://images.unsplash.com/photo-1518458028785-8fbcd101ebb9?auto=format&fit=crop&w=800&q=80',
         price: 350
     },
@@ -256,11 +256,11 @@ const equipmentItems = [
     // ===== STAFF TRANSPORTATION =====
     {
         id: 23,
-        name: 'Minibuses',
+        name: 'Vans',
         category: 'staff-transport',
         brand: 'Various',
         description: 'Comfortable AC minibuses for daily staff pickup and drop-off services. Seats 15-30 passengers.',
-        specs: { seats: '15-30', ac: 'Yes', type: 'Minibus' },
+        specs: { seats: '12-15', ac: 'Yes', type: 'Minibus' },
         image: 'https://images.unsplash.com/photo-1521295121783-8a321d551ad2?auto=format&fit=crop&w=800&q=80',
         price: 600
     },

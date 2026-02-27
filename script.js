@@ -267,7 +267,7 @@ function handleNavScroll() {
     if (navbar) {
         if (window.scrollY > 50) {
             navbar.style.boxShadow = '0 4px 20px rgba(0, 0, 0, 0.1)';
-            navbar.style.height = '60px';
+            navbar.style.height = '100px';
         } else {
             navbar.style.boxShadow = 'var(--shadow)';
             navbar.style.height = '70px';

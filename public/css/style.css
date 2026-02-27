@@ -5003,6 +5003,26 @@ h4 {
         grid-template-columns: 1fr;
     }
 
+    .contracting-image-side {
+        flex: 0 0 450px;
+        /* slightly more space */
+        margin-left: auto;
+        padding-right: 40px;
+        /* 🔥 moves logo a bit LEFT from edge */
+
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .contracting-image-side img {
+        width: 260px;
+        /* 🔥 increased size */
+        height: auto;
+        object-fit: contain;
+    }
+
     .hr-contact-panel {
         padding: 20px;
         flex-direction: column;

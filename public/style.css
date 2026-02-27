@@ -997,13 +997,13 @@ h4 {
 
 .contracting-content {
     flex: 1;
-    max-width: 650px;
     padding: 60px 40px 60px 80px;
     color: #06265B;
-    white-space: nowrap;
+    white-space: normal;
     display: flex;
     flex-direction: column;
     justify-content: center;
+    z-index: 2;
 }
 
 .contracting-content h2 {
@@ -1041,11 +1041,12 @@ h4 {
 }
 
 .contracting-image-side {
-    flex: 0 0 400px;
+    flex: 0 0 420px;
     position: relative;
     overflow: hidden;
     display: flex;
     justify-content: flex-end;
+    margin-left: auto;
 }
 
 .contracting-image-side img {
@@ -1056,6 +1057,7 @@ h4 {
     object-fit: cover;
     transform: scale(1.05);
     transition: transform 0.6s ease;
+
 }
 
 .contracting-image-side:hover img {
@@ -1553,6 +1555,9 @@ h4 {
     font-size: 0.95rem;
     margin-bottom: 15px;
     flex: 1;
+    text-align: left;
+    word-break: break-word;
+    overflow-wrap: break-word;
 }
 
 .vehicle-specs {
@@ -3650,6 +3655,9 @@ h4 {
     font-size: 0.95rem;
     margin-bottom: 15px;
     flex: 1;
+    text-align: left;
+    word-break: break-word;
+    overflow-wrap: break-word;
 }
 
 .vehicle-specs {
@@ -4270,10 +4278,10 @@ h4 {
 
 /* ===== CAREER PAGE UPDATES ===== */
 .career-page-heading {
-    padding: 100px 0 30px;
+    padding: 100px 0 0px;
     text-align: center;
     background: var(--white);
-
+    margin-bottom: 20px;
 }
 
 .career-page-heading h1 {
@@ -4670,9 +4678,10 @@ h4 {
 
 /* Career Page Heading */
 .career-page-heading {
-    padding: 120px 0 40px;
+    padding: 120px 0 0px;
     text-align: center;
     background: var(--bg-light);
+    margin-bottom: 20px;
 }
 
 .career-page-heading h1 {

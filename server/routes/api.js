@@ -65,7 +65,7 @@ router.post('/contact', parseForm, async (req, res) => {
             sanitize(email),
             sanitize(phone),
             sanitize(message),
-            req.ip
+            req.ip || ''
         ]);
 
         console.log('[Contact API] ✅ Saved successfully');
@@ -113,7 +113,7 @@ router.post('/quote', parseForm, async (req, res) => {
             sanitize(phone),
             sanitize(service || 'General Inquiry'),
             fullMessage,
-            req.ip
+            req.ip || ''
         ]);
 
         console.log('[Quote API] ✅ Saved successfully');
@@ -126,16 +126,26 @@ router.post('/quote', parseForm, async (req, res) => {
 
 // ==========================================
 // POST /api/career  (replaces admin/submit_career.php)
+// Accepts both multipart/form-data and application/json
 // ==========================================
-router.post('/career', upload.single('resume'), async (req, res) => {
+router.post('/career', (req, res, next) => {
+    // Try multer for multipart forms; if content-type is JSON, skip multer
+    const ct = req.headers['content-type'] || '';
+    if (ct.includes('multipart/form-data')) {
+        parseForm(req, res, next);
+    } else {
+        next();
+    }
+}, async (req, res) => {
     try {
-        const { full_name, name, email, phone, position, interest, experience, cover_letter } = req.body;
-        const applicantName = full_name || name || '';
+        const body = req.body || {};
+        const { full_name, name, email, phone, position, interest, experience, cover_letter } = body;
+        const applicantName = sanitize(full_name || name || '');
 
-        console.log('[Career API] Received body:', req.body);
+        console.log('[Career API] Received body:', body);
 
         if (!applicantName || !email) {
-            return res.json({ success: false, message: 'Please fill in all required fields.' });
+            return res.json({ success: false, message: 'Please fill in all required fields (Name and Email are required).' });
         }
 
         let resumePath = '';
@@ -143,26 +153,34 @@ router.post('/career', upload.single('resume'), async (req, res) => {
             resumePath = 'uploads/resumes/' + req.file.filename;
         }
 
+        // Use COALESCE-style defaults to avoid NOT NULL violations
+        const safePosition = sanitize(position || 'Not specified');
+        const safeDepartment = sanitize(interest || '');
+        const safeExperience = sanitize(experience || 'Not specified');
+        const safeCoverLetter = sanitize(cover_letter || '');
+        const safePhone = sanitize(phone || '');
+        const safeEmail = sanitize(email);
+
         const sql = `INSERT INTO career_applications (full_name, email, phone, position, department, experience, cover_letter, resume_path, ip_address)
                  VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)`;
 
         await pool.query(sql, [
-            sanitize(applicantName),
-            sanitize(email),
-            sanitize(phone),
-            sanitize(position || ''),
-            sanitize(interest || ''),
-            sanitize(experience || ''),
-            sanitize(cover_letter || ''),
+            applicantName,
+            safeEmail,
+            safePhone,
+            safePosition,
+            safeDepartment,
+            safeExperience,
+            safeCoverLetter,
             resumePath,
-            req.ip
+            req.ip || ''
         ]);
 
         console.log('[Career API] ✅ Saved successfully');
         res.json({ success: true, message: 'Application submitted successfully!' });
     } catch (err) {
         console.error('Career submission error:', err);
-        res.json({ success: false, message: 'Database error: ' + err.message });
+        res.status(500).json({ success: false, message: 'Server error: ' + err.message });
     }
 });
 

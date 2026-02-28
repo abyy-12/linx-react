@@ -693,6 +693,121 @@ function enquire(type) {
     }
 }
 
+// ============================================
+// APPLY PANEL FUNCTIONS (Career Page)
+// ============================================
+function openApplyPanel(jobTitle, jobType, requirements) {
+    const overlay = document.getElementById('applyPanelOverlay');
+    const titleEl = document.getElementById('applyJobTitle');
+    const typeEl = document.getElementById('applyJobType');
+    const listEl = document.getElementById('applyRequirementsList');
+    const positionInput = document.getElementById('applyPosition');
+
+    if (!overlay) return;
+
+    // Populate job details
+    if (titleEl) titleEl.textContent = jobTitle;
+    if (typeEl) typeEl.textContent = jobType;
+    if (positionInput) positionInput.value = jobTitle;
+
+    // Populate requirements list
+    if (listEl && Array.isArray(requirements)) {
+        listEl.innerHTML = '';
+        requirements.forEach(req => {
+            const li = document.createElement('li');
+            li.innerHTML = '<i class="fas fa-check-circle"></i> ' + req;
+            listEl.appendChild(li);
+        });
+    }
+
+    // Show the overlay
+    overlay.classList.add('active');
+    document.body.style.overflow = 'hidden';
+}
+
+function closeApplyPanel() {
+    const overlay = document.getElementById('applyPanelOverlay');
+    if (!overlay) return;
+
+    overlay.classList.remove('active');
+    document.body.style.overflow = 'auto';
+
+    // Reset the form
+    const form = document.getElementById('applyForm');
+    if (form) form.reset();
+}
+
+function handleApplySubmit(e) {
+    e.preventDefault();
+
+    const form = e.target;
+    const submitBtn = form.querySelector('.btn-submit');
+    if (!submitBtn) return;
+
+    const originalText = submitBtn.innerHTML;
+    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Submitting...';
+    submitBtn.disabled = true;
+
+    const formData = new FormData(form);
+
+    // Build a JSON body matching the API field names
+    const payload = {
+        full_name: (formData.get('fullName') || '').trim(),
+        email: (formData.get('email') || '').trim(),
+        phone: (formData.get('phone') || '').trim(),
+        position: (formData.get('position') || '').trim(),
+        experience: (formData.get('experience') || '').trim(),
+        cover_letter: (formData.get('cover') || '').trim()
+    };
+
+    console.log('[Career Apply] Sending payload:', payload);
+
+    fetch('/api/career', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+    })
+        .then(response => {
+            if (!response.ok) {
+                return response.text().then(text => {
+                    try {
+                        const errData = JSON.parse(text);
+                        throw new Error(errData.message || 'Server error (' + response.status + ')');
+                    } catch (parseErr) {
+                        throw new Error('Server error (' + response.status + '): ' + text.substring(0, 200));
+                    }
+                });
+            }
+            return response.json();
+        })
+        .then(result => {
+            console.log('[Career Apply] Response:', result);
+            if (result.success) {
+                alert('Thank you for your application!\n\nOur HR team will review your details and get back to you soon.');
+                form.reset();
+                closeApplyPanel();
+            } else {
+                alert('Error: ' + (result.message || 'Something went wrong. Please try again.'));
+            }
+        })
+        .catch(error => {
+            console.error('[Career Apply] Error:', error);
+            alert('Error: ' + (error.message || 'An error occurred while submitting your application. Please try again.'));
+        })
+        .finally(() => {
+            submitBtn.innerHTML = originalText;
+            submitBtn.disabled = false;
+        });
+}
+
+// Also close apply panel when clicking outside the panel
+document.addEventListener('click', function (e) {
+    const overlay = document.getElementById('applyPanelOverlay');
+    if (overlay && overlay.classList.contains('active') && e.target === overlay) {
+        closeApplyPanel();
+    }
+});
+
 // Add CSS for search suggestions
 const style = document.createElement('style');
 style.textContent = `

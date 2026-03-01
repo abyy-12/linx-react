@@ -35,7 +35,7 @@ const equipmentItems = [
         brand: 'Various',
         description: 'Heavy-duty mobile cranes for lifting operations on construction sites, available in multiple capacities from 25T to 200T.',
         specs: { capacity: '25-200T', boom: 'Up to 60m', drive: '6x6' },
-        image: '',
+        image: 'mobilecrane.png',
         price: 5000
     },
     {
@@ -45,7 +45,7 @@ const equipmentItems = [
         brand: 'Various',
         description: 'Industrial forklifts for material handling, warehouse operations, and construction site logistics.',
         specs: { capacity: '2.5-10T', power: '60-120 HP', lift: '3-6m' },
-        image: '',
+        image: 'images/forklift.png',
         price: 800
     },
     {
@@ -55,7 +55,7 @@ const equipmentItems = [
         brand: 'Various',
         description: 'Scissor lifts and boom lifts for elevated work access, maintenance, and construction at height.',
         specs: { height: '12-40m', capacity: '200-450 kg', type: 'Scissor/Boom' },
-        image: '',
+        image: 'images/manlift.png',
         price: 1200
     },
     {
@@ -65,7 +65,7 @@ const equipmentItems = [
         brand: 'Various',
         description: 'Compact tracked spider lifts for accessing confined spaces and indoor/outdoor elevated work.',
         specs: { height: '15-52m', weight: '2-5T', tracks: 'Rubber' },
-        image: '',
+        image: 'images/spiderlift.png',
     },
     {
         id: 5,
@@ -74,7 +74,7 @@ const equipmentItems = [
         brand: 'Various',
         description: 'Truck-mounted cranes (Hiab) for loading, unloading, and lifting heavy materials on-site.',
         specs: { capacity: '5-25T', boom: '8-18m', type: 'Truck-Mounted' },
-        image: 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=800&q=80',
+        image: 'images/boomtrucks.png',
         price: 2500
     },
     {
@@ -84,7 +84,7 @@ const equipmentItems = [
         brand: 'Various',
         description: 'Versatile compact loaders for site cleanup, grading, trenching, and material handling in tight spaces.',
         specs: { weight: '3-5T', power: '60-100 HP', lift: '1.2T' },
-        image: 'https://images.unsplash.com/photo-1621905252507-b35492cc74b4?auto=format&fit=crop&w=800&q=80',
+        image: 'images/bobcats.png',
         price: 900
     },
     {
@@ -94,7 +94,7 @@ const equipmentItems = [
         brand: 'Various',
         description: 'Highly maneuverable skid steer loaders with attachment compatibility for diverse applications.',
         specs: { weight: '3-5T', power: '60-100 HP', lift: '1.5T' },
-        image: 'https://images.unsplash.com/photo-1580901368919-7738efb0f228?auto=format&fit=crop&w=800&q=80',
+        image: 'images/skidsteer.jpeg',
         price: 950
     },
     {
@@ -104,7 +104,7 @@ const equipmentItems = [
         brand: 'Various',
         description: 'Front-end wheel loaders for bulk material handling, stockpiling, and loading trucks.',
         specs: { weight: '15-25T', power: '180-300 HP', bucket: '2-4 m\u00b3' },
-        image: 'https://images.unsplash.com/photo-1621905252507-b35492cc74b4?auto=format&fit=crop&w=800&q=80',
+        image: 'images/wheelloader.png',
         price: 3000
     },
     {
@@ -114,7 +114,7 @@ const equipmentItems = [
         brand: 'Various',
         description: 'All-purpose backhoe loaders for excavation, trenching, loading, and utility work.',
         specs: { weight: '7-10T', power: '90-110 HP', bucket: '1.0 m\u00b3' },
-        image: 'https://images.unsplash.com/photo-1631467455355-18ebe6db1fae?auto=format&fit=crop&w=800&q=80',
+        image: 'images/backhoe.jpeg',
         price: 1200
     },
     {
@@ -124,7 +124,7 @@ const equipmentItems = [
         brand: 'Various',
         description: 'Motor graders for road construction, grading, and leveling. Precise blade control for fine finishing.',
         specs: { weight: '15-20T', power: '180-250 HP', blade: '3.7m' },
-        image: 'https://images.unsplash.com/photo-1580901368919-7738efb0f228?auto=format&fit=crop&w=800&q=80',
+        image: 'images/grader.jpeg',
         price: 3500
     },
     {
@@ -134,7 +134,7 @@ const equipmentItems = [
         brand: 'Various',
         description: 'Vibratory rollers and soil compactors for earthwork, road construction, and ground preparation.',
         specs: { weight: '3-15T', type: 'Single/Double Drum', vibration: 'Yes' },
-        image: 'https://images.unsplash.com/photo-1581094794329-c8112c4e5190?auto=format&fit=crop&w=800&q=80',
+        image: 'images/roller.jpeg',
         price: 1800
     },
 
@@ -146,7 +146,7 @@ const equipmentItems = [
         brand: 'Various',
         description: 'Heavy-duty flatbed trailers for transporting oversized equipment, steel, and building materials.',
         specs: { capacity: '30-50T', length: '12-14m', type: 'Flatbed' },
-        image: 'https://images.unsplash.com/photo-1518458028785-8fbcd101ebb9?auto=format&fit=crop&w=800&q=80',
+        image: 'images/flatbed.png',
         price: 2200
     },
     {
@@ -156,7 +156,7 @@ const equipmentItems = [
         brand: 'Various',
         description: 'Low-bed trailers for transporting tall and heavy machinery like cranes, excavators and bulldozers.',
         specs: { capacity: '50-80T', height: 'Low Profile', axles: '3-5' },
-        image: 'https://images.unsplash.com/photo-1555530740-4c79f39a0acb?auto=format&fit=crop&w=800&q=80',
+        image: 'images/lowbed.jpeg',
         price: 3500
     },
     {
@@ -166,7 +166,7 @@ const equipmentItems = [
         brand: 'Various',
         description: 'Multi-axle heavy-duty trailers for exceptional loads and oversize cargo transport.',
         specs: { capacity: '60-120T', axles: '4-8', type: 'Multi-Axle' },
-        image: 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=800&q=80',
+        image: 'images/heavy.jpeg',
         price: 4500
     },
     {
@@ -176,7 +176,7 @@ const equipmentItems = [
         brand: 'Various',
         description: 'High-capacity tipper trucks for sand, aggregate, and bulk material transport. 20-40 ton options.',
         specs: { capacity: '20-40T', type: 'Tipper', drive: '6x4' },
-        image: 'https://images.unsplash.com/photo-1583338917451-face2751d77?auto=format&fit=crop&w=800&q=80',
+        image: 'images/large.jpeg',
         price: 1800
     },
     {
@@ -186,7 +186,7 @@ const equipmentItems = [
         brand: 'LINX',
         description: 'Clean potable water supply service using tankers for construction sites and temporary facilities.',
         specs: { capacity: '10,000-30,000 L', type: 'Sweet Water', delivery: 'Tanker' },
-        image: 'https://images.unsplash.com/photo-1581094794329-c8112c4e5190?auto=format&fit=crop&w=800&q=80',
+        image: 'images/sweetwater.jpeg',
         price: 600
     },
     {
@@ -196,7 +196,7 @@ const equipmentItems = [
         brand: 'LINX',
         description: 'Salt water supply for dust suppression, compaction, and industrial applications on construction sites.',
         specs: { capacity: '10,000-30,000 L', type: 'Salt Water', delivery: 'Tanker' },
-        image: 'https://images.unsplash.com/photo-1580901368919-7738efb0f228?auto=format&fit=crop&w=800&q=80',
+        image: 'images/saltwater.jpeg',
         price: 450
     },
     {
@@ -206,7 +206,7 @@ const equipmentItems = [
         brand: 'LINX',
         description: 'Bulk water delivery service for irrigation, landscaping, and agricultural applications.',
         specs: { capacity: '10,000-30,000 L', type: 'Irrigation', delivery: 'Tanker' },
-        image: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=800&q=80',
+        image: 'images/irrigation.jpeg',
         price: 500
     },
     {
@@ -216,7 +216,7 @@ const equipmentItems = [
         brand: 'LINX',
         description: 'Complete drainage water removal and waste water transport services for dewatering sites.',
         specs: { capacity: '10,000-30,000 L', type: 'Drainage', pump: 'Included' },
-        image: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=800&q=80',
+        image: 'images/drainage.jpeg',
         price: 700
     },
 
@@ -228,7 +228,7 @@ const equipmentItems = [
         brand: 'Various',
         description: 'Comfortable passenger cars for business travel and daily commutes. Various models available.',
         specs: { seats: '4-5', fuel: 'Petrol/Diesel', transmission: 'Automatic' },
-        image: 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=800&q=80',
+        image: 'images/passenger.jpeg',
         price: 250
     },
     {
@@ -238,7 +238,7 @@ const equipmentItems = [
         brand: 'Various',
         description: 'Rugged SUVs and 4x4 vehicles for site visits, off-road access, and desert terrain.',
         specs: { seats: '5-7', drive: '4WD', terrain: 'All-Terrain' },
-        image: 'https://images.unsplash.com/photo-1555530740-4c79f39a0acb?auto=format&fit=crop&w=800&q=80',
+        image: 'images/suv.png',
         price: 400
     },
     {
@@ -248,7 +248,7 @@ const equipmentItems = [
         brand: 'Various',
         description: 'Reliable pickup trucks for site logistics, tool transport, and light cargo delivery.',
         specs: { capacity: '1T', seats: '2-5', type: 'Pickup' },
-        image: 'https://images.unsplash.com/photo-1518458028785-8fbcd101ebb9?auto=format&fit=crop&w=800&q=80',
+        image: 'images/pickup.jpeg',
         price: 350
     },
 
@@ -260,7 +260,7 @@ const equipmentItems = [
         brand: 'Various',
         description: 'Comfortable AC minibuses for daily staff pickup and drop-off services. Seats 15-30 passengers.',
         specs: { seats: '13-15', ac: 'Yes', type: 'Minibus' },
-        image: 'https://images.unsplash.com/photo-1521295121783-8a321d551ad2?auto=format&fit=crop&w=800&q=80',
+        image: 'images/vans.jpeg',
         price: 600
     },
     {
@@ -270,7 +270,7 @@ const equipmentItems = [
         brand: 'Various',
         description: 'Toyota Coaster and similar vehicles for group transport with comfortable seating and AC.',
         specs: { seats: '22-30', ac: 'Yes', type: 'Coaster' },
-        image: 'https://images.unsplash.com/photo-1555530740-4c79f39a0acb?auto=format&fit=crop&w=800&q=80',
+        image: 'images/coaster.jpeg',
         price: 550
     },
     {
@@ -280,7 +280,7 @@ const equipmentItems = [
         brand: 'Various',
         description: 'Large buses for workforce transportation with seating for 40-66 passengers. AC and comfortable.',
         specs: { seats: '40-66', ac: 'Yes', type: 'Bus' },
-        image: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=800&q=80',
+        image: 'images/full.jpeg',
         price: 900
     }
 ];

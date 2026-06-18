@@ -290,4 +290,267 @@ router.post('/settings', requireAuth, async (req, res) => {
     }
 });
 
+// ==========================================
+// EQUIPMENT MANAGEMENT
+// ==========================================
+
+// Multer config for equipment image uploads
+const multer = require('multer');
+const path = require('path');
+const fs = require('fs');
+
+const equipUploadDir = path.join(__dirname, '..', '..', 'public', 'uploads', 'equipment');
+if (!fs.existsSync(equipUploadDir)) {
+    fs.mkdirSync(equipUploadDir, { recursive: true });
+}
+
+const equipStorage = multer.diskStorage({
+    destination: (req, file, cb) => cb(null, equipUploadDir),
+    filename: (req, file, cb) => {
+        const uniqueName = Date.now() + '_' + file.originalname.replace(/\s+/g, '-');
+        cb(null, uniqueName);
+    }
+});
+
+const equipUpload = multer({
+    storage: equipStorage,
+    limits: { fileSize: 10 * 1024 * 1024 }, // 10MB
+    fileFilter: (req, file, cb) => {
+        const allowed = ['.jpg', '.jpeg', '.png', '.webp', '.gif', '.svg'];
+        const ext = path.extname(file.originalname).toLowerCase();
+        if (allowed.includes(ext)) {
+            cb(null, true);
+        } else {
+            cb(new Error('Only image files (JPG, PNG, WebP, GIF, SVG) are allowed'));
+        }
+    }
+});
+
+// GET /admin/equipment
+router.get('/equipment', requireAuth, async (req, res) => {
+    try {
+        const counts = await getBadgeCounts();
+        const equipment = await pool.query('SELECT * FROM equipment ORDER BY sort_order ASC, id ASC');
+        
+        // Category counts
+        const catCounts = {};
+        let activeCount = 0;
+        equipment.rows.forEach(e => {
+            catCounts[e.category] = (catCounts[e.category] || 0) + 1;
+            if (e.is_active) activeCount++;
+        });
+
+        res.render('equipment', {
+            ...counts,
+            equipment: equipment.rows,
+            totalEquipment: equipment.rows.length,
+            activeCount,
+            catCounts,
+            success: req.query.success ? decodeURIComponent(req.query.success) : null,
+            error: req.query.error ? decodeURIComponent(req.query.error) : null,
+            activePage: 'equipment'
+        });
+    } catch (err) {
+        console.error('Equipment page error:', err);
+        res.status(500).send('Server error');
+    }
+});
+
+// POST /admin/equipment/add
+router.post('/equipment/add', requireAuth, equipUpload.single('image'), async (req, res) => {
+    try {
+        const { name, category, brand, description, specs_json, price, sort_order } = req.body;
+
+        if (!name || !category) {
+            return res.redirect('/admin/equipment?error=' + encodeURIComponent('Name and Category are required.'));
+        }
+
+        let imagePath = '';
+        if (req.file) {
+            imagePath = 'uploads/equipment/' + req.file.filename;
+        }
+
+        // Parse specs JSON
+        let specs = {};
+        if (specs_json) {
+            try { specs = JSON.parse(specs_json); } catch (e) { specs = {}; }
+        }
+
+        const maxOrder = await pool.query('SELECT COALESCE(MAX(sort_order), 0) + 1 as next_order FROM equipment');
+        const order = sort_order ? parseInt(sort_order) : maxOrder.rows[0].next_order;
+
+        await pool.query(
+            `INSERT INTO equipment (name, category, brand, description, specs, image, price, sort_order)
+             VALUES ($1, $2, $3, $4, $5, $6, $7, $8)`,
+            [name, category, brand || 'Various', description || '', specs, imagePath, parseFloat(price) || 0, order]
+        );
+
+        res.redirect('/admin/equipment?success=' + encodeURIComponent('Equipment added successfully!'));
+    } catch (err) {
+        console.error('Add equipment error:', err);
+        res.redirect('/admin/equipment?error=' + encodeURIComponent('Failed to add equipment.'));
+    }
+});
+
+// POST /admin/equipment/update
+router.post('/equipment/update', requireAuth, equipUpload.single('image'), async (req, res) => {
+    try {
+        const { id, name, category, brand, description, specs_json, price, sort_order } = req.body;
+
+        if (!id || !name || !category) {
+            return res.redirect('/admin/equipment?error=' + encodeURIComponent('Missing required fields.'));
+        }
+
+        let specs = {};
+        if (specs_json) {
+            try { specs = JSON.parse(specs_json); } catch (e) { specs = {}; }
+        }
+
+        if (req.file) {
+            const imagePath = 'uploads/equipment/' + req.file.filename;
+            await pool.query(
+                `UPDATE equipment SET name=$1, category=$2, brand=$3, description=$4, specs=$5, image=$6, price=$7, sort_order=$8, updated_at=NOW()
+                 WHERE id=$9`,
+                [name, category, brand || 'Various', description || '', specs, imagePath, parseFloat(price) || 0, parseInt(sort_order) || 0, id]
+            );
+        } else {
+            await pool.query(
+                `UPDATE equipment SET name=$1, category=$2, brand=$3, description=$4, specs=$5, price=$6, sort_order=$7, updated_at=NOW()
+                 WHERE id=$8`,
+                [name, category, brand || 'Various', description || '', specs, parseFloat(price) || 0, parseInt(sort_order) || 0, id]
+            );
+        }
+
+        res.redirect('/admin/equipment?success=' + encodeURIComponent('Equipment updated successfully!'));
+    } catch (err) {
+        console.error('Update equipment error:', err);
+        res.redirect('/admin/equipment?error=' + encodeURIComponent('Failed to update equipment.'));
+    }
+});
+
+// POST /admin/equipment/delete
+router.post('/equipment/delete', requireAuth, async (req, res) => {
+    try {
+        const { id } = req.body;
+        await pool.query('DELETE FROM equipment WHERE id = $1', [id]);
+        res.redirect('/admin/equipment?success=' + encodeURIComponent('Equipment deleted successfully!'));
+    } catch (err) {
+        console.error('Delete equipment error:', err);
+        res.redirect('/admin/equipment?error=' + encodeURIComponent('Failed to delete equipment.'));
+    }
+});
+
+// POST /admin/equipment/toggle
+router.post('/equipment/toggle', requireAuth, async (req, res) => {
+    try {
+        const { id } = req.body;
+        await pool.query('UPDATE equipment SET is_active = NOT is_active, updated_at = NOW() WHERE id = $1', [id]);
+        res.redirect('/admin/equipment?success=' + encodeURIComponent('Equipment status toggled!'));
+    } catch (err) {
+        console.error('Toggle equipment error:', err);
+        res.redirect('/admin/equipment?error=' + encodeURIComponent('Failed to toggle equipment.'));
+    }
+});
+
+// ==========================================
+// CAREER OPENINGS MANAGEMENT
+// ==========================================
+
+// GET /admin/career-openings
+router.get('/career-openings', requireAuth, async (req, res) => {
+    try {
+        const counts = await getBadgeCounts();
+        const openings = await pool.query('SELECT * FROM career_openings ORDER BY sort_order ASC, id ASC');
+
+        let activeCount = 0;
+        openings.rows.forEach(o => { if (o.is_active) activeCount++; });
+
+        res.render('career-openings', {
+            ...counts,
+            openings: openings.rows,
+            totalOpenings: openings.rows.length,
+            activeCount,
+            success: req.query.success ? decodeURIComponent(req.query.success) : null,
+            error: req.query.error ? decodeURIComponent(req.query.error) : null,
+            activePage: 'career-openings'
+        });
+    } catch (err) {
+        console.error('Career openings page error:', err);
+        res.status(500).send('Server error');
+    }
+});
+
+// POST /admin/career-openings/add
+router.post('/career-openings/add', requireAuth, async (req, res) => {
+    try {
+        const { title, job_type, description, requirements_json, location, department, sort_order } = req.body;
+        if (!title) {
+            return res.redirect('/admin/career-openings?error=' + encodeURIComponent('Job title is required.'));
+        }
+        let requirements = [];
+        if (requirements_json) {
+            try { requirements = JSON.parse(requirements_json); } catch (e) { requirements = []; }
+        }
+        const maxOrder = await pool.query('SELECT COALESCE(MAX(sort_order), 0) + 1 as next_order FROM career_openings');
+        const order = sort_order ? parseInt(sort_order) : maxOrder.rows[0].next_order;
+
+        await pool.query(
+            `INSERT INTO career_openings (title, job_type, description, requirements, location, department, sort_order)
+             VALUES ($1, $2, $3, $4, $5, $6, $7)`,
+            [title, job_type || 'Full-time', description || '', JSON.stringify(requirements), location || 'Abu Dhabi, UAE', department || '', order]
+        );
+        res.redirect('/admin/career-openings?success=' + encodeURIComponent('Career opening added!'));
+    } catch (err) {
+        console.error('Add career opening error:', err);
+        res.redirect('/admin/career-openings?error=' + encodeURIComponent('Failed to add career opening.'));
+    }
+});
+
+// POST /admin/career-openings/update
+router.post('/career-openings/update', requireAuth, async (req, res) => {
+    try {
+        const { id, title, job_type, description, requirements_json, location, department, sort_order } = req.body;
+        if (!id || !title) {
+            return res.redirect('/admin/career-openings?error=' + encodeURIComponent('Missing required fields.'));
+        }
+        let requirements = [];
+        if (requirements_json) {
+            try { requirements = JSON.parse(requirements_json); } catch (e) { requirements = []; }
+        }
+        await pool.query(
+            `UPDATE career_openings SET title=$1, job_type=$2, description=$3, requirements=$4, location=$5, department=$6, sort_order=$7, updated_at=NOW()
+             WHERE id=$8`,
+            [title, job_type || 'Full-time', description || '', JSON.stringify(requirements), location || 'Abu Dhabi, UAE', department || '', parseInt(sort_order) || 0, id]
+        );
+        res.redirect('/admin/career-openings?success=' + encodeURIComponent('Career opening updated!'));
+    } catch (err) {
+        console.error('Update career opening error:', err);
+        res.redirect('/admin/career-openings?error=' + encodeURIComponent('Failed to update career opening.'));
+    }
+});
+
+// POST /admin/career-openings/delete
+router.post('/career-openings/delete', requireAuth, async (req, res) => {
+    try {
+        const { id } = req.body;
+        await pool.query('DELETE FROM career_openings WHERE id = $1', [id]);
+        res.redirect('/admin/career-openings?success=' + encodeURIComponent('Career opening deleted!'));
+    } catch (err) {
+        console.error('Delete career opening error:', err);
+        res.redirect('/admin/career-openings?error=' + encodeURIComponent('Failed to delete career opening.'));
+    }
+});
+
+// POST /admin/career-openings/toggle
+router.post('/career-openings/toggle', requireAuth, async (req, res) => {
+    try {
+        const { id } = req.body;
+        await pool.query('UPDATE career_openings SET is_active = NOT is_active, updated_at = NOW() WHERE id = $1', [id]);
+        res.redirect('/admin/career-openings?success=' + encodeURIComponent('Career opening status toggled!'));
+    } catch (err) {
+        console.error('Toggle career opening error:', err);
+        res.redirect('/admin/career-openings?error=' + encodeURIComponent('Failed to toggle career opening.'));
+    }
+});
+
 module.exports = router;

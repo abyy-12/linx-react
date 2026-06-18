@@ -67,56 +67,65 @@
             </div>
 
             <div class="openings-compact-grid" id="openingsGrid">
-                <!-- Job 1 -->
-                <div class="job-card-compact">
-                    <span class="job-badge">Full-time</span>
-                    <h3>Heavy Equipment Operator</h3>
-                    <p>Operate cranes, forklifts, and heavy machinery on construction sites with strict adherence to
-                        safety protocols.</p>
-                    <button class="btn-primary apply-btn"
-                        onclick="openApplyPanel('Heavy Equipment Operator', 'Full-time', ['Valid UAE Driving License (Heavy)', 'Minimum 3 years experience in heavy equipment operation', 'Knowledge of safety procedures and protocols', 'Physical fitness and ability to work in outdoor conditions', 'Basic communication skills in English'])">
-                        <i class="fas fa-paper-plane"></i> Apply Now
-                    </button>
-                </div>
-
-                <!-- Job 2 -->
-                <div class="job-card-compact">
-                    <span class="job-badge">Full-time</span>
-                    <h3>Diesel Mechanic</h3>
-                    <p>Maintain and repair diesel-powered equipment and vehicles, perform diagnostics and ensure fleet
-                        readiness.</p>
-                    <button class="btn-primary apply-btn"
-                        onclick="openApplyPanel('Diesel Mechanic', 'Full-time', ['Diploma in Mechanical/Diesel Engineering', 'Minimum 5 years experience in diesel engine repair', 'Hands-on knowledge of hydraulic and electrical systems', 'Ability to read technical diagrams and manuals', 'Valid UAE driving license preferred'])">
-                        <i class="fas fa-paper-plane"></i> Apply Now
-                    </button>
-                </div>
-
-                <!-- Job 3 -->
-                <div class="job-card-compact">
-                    <span class="job-badge">Full-time</span>
-                    <h3>Transport Coordinator</h3>
-                    <p>Manage fleet scheduling, driver assignments, and transport logistics to ensure timely and
-                        efficient deliveries.</p>
-                    <button class="btn-primary apply-btn"
-                        onclick="openApplyPanel('Transport Coordinator', 'Full-time', ['Bachelor\'s degree in Logistics or related field', 'Minimum 2 years experience in fleet management', 'Strong organizational and communication skills', 'Proficiency in MS Office and logistics software', 'Problem-solving skills and attention to detail'])">
-                        <i class="fas fa-paper-plane"></i> Apply Now
-                    </button>
-                </div>
-
-                <!-- Job 4 -->
-                <div class="job-card-compact">
-                    <span class="job-badge">Full-time</span>
-                    <h3>Site Safety Officer</h3>
-                    <p>Enforce safety policies at job sites, conduct safety audits, and train staff on hazard
-                        prevention.</p>
-                    <button class="btn-primary apply-btn"
-                        onclick="openApplyPanel('Site Safety Officer', 'Full-time', ['NEBOSH or IOSH certification', 'Minimum 3 years experience in construction safety', 'Knowledge of UAE safety regulations', 'Excellent report writing and documentation skills', 'Ability to conduct safety trainings and audits'])">
-                        <i class="fas fa-paper-plane"></i> Apply Now
-                    </button>
+                <!-- Job cards loaded dynamically from API -->
+                <div style="grid-column: 1 / -1; text-align: center; padding: 40px; color: #6B7280;">
+                    <i class="fas fa-spinner fa-spin" style="font-size: 2rem; margin-bottom: 12px;"></i>
+                    <p>Loading openings...</p>
                 </div>
             </div>
         </div>
     </section>
+
+    <script>
+        // Fallback career data
+        const fallbackOpenings = [
+            { id: 1, title: 'Heavy Equipment Operator', job_type: 'Full-time', description: 'Operate cranes, forklifts, and heavy machinery on construction sites with strict adherence to safety protocols.', requirements: ['Valid UAE Driving License (Heavy)', 'Minimum 3 years experience in heavy equipment operation', 'Knowledge of safety procedures and protocols', 'Physical fitness and ability to work in outdoor conditions', 'Basic communication skills in English'] },
+            { id: 2, title: 'Diesel Mechanic', job_type: 'Full-time', description: 'Maintain and repair diesel-powered equipment and vehicles, perform diagnostics and ensure fleet readiness.', requirements: ['Diploma in Mechanical/Diesel Engineering', 'Minimum 5 years experience in diesel engine repair', 'Hands-on knowledge of hydraulic and electrical systems', 'Ability to read technical diagrams and manuals', 'Valid UAE driving license preferred'] },
+            { id: 3, title: 'Transport Coordinator', job_type: 'Full-time', description: 'Manage fleet scheduling, driver assignments, and transport logistics to ensure timely and efficient deliveries.', requirements: ["Bachelor's degree in Logistics or related field", 'Minimum 2 years experience in fleet management', 'Strong organizational and communication skills', 'Proficiency in MS Office and logistics software', 'Problem-solving skills and attention to detail'] },
+            { id: 4, title: 'Site Safety Officer', job_type: 'Full-time', description: 'Enforce safety policies at job sites, conduct safety audits, and train staff on hazard prevention.', requirements: ['NEBOSH or IOSH certification', 'Minimum 3 years experience in construction safety', 'Knowledge of UAE safety regulations', 'Excellent report writing and documentation skills', 'Ability to conduct safety trainings and audits'] }
+        ];
+
+        async function loadCareerOpenings() {
+            const grid = document.getElementById('openingsGrid');
+            let openings = fallbackOpenings;
+
+            try {
+                const response = await fetch('/api/career-openings');
+                const data = await response.json();
+                if (data.success && data.openings && data.openings.length > 0) {
+                    openings = data.openings.map(o => ({
+                        ...o,
+                        requirements: typeof o.requirements === 'string' ? JSON.parse(o.requirements) : (o.requirements || [])
+                    }));
+                    console.log('✅ Loaded ' + openings.length + ' career openings from API');
+                }
+            } catch (err) {
+                console.warn('⚠️ Career API unavailable, using fallback:', err.message);
+            }
+
+            if (openings.length === 0) {
+                grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:60px;color:#6B7280;"><i class="fas fa-briefcase" style="font-size:3rem;margin-bottom:16px;opacity:0.3;"></i><h3>No Openings Available</h3><p>Check back soon for new opportunities.</p></div>';
+                return;
+            }
+
+            grid.innerHTML = openings.map(job => {
+                const reqsStr = (job.requirements || []).map(r => "'" + r.replace(/'/g, "\\'") + "'").join(',');
+                return `
+                <div class="job-card-compact">
+                    <span class="job-badge">${job.job_type || 'Full-time'}</span>
+                    <h3>${job.title}</h3>
+                    <p>${job.description || ''}</p>
+                    <button class="btn-primary apply-btn"
+                        onclick="openApplyPanel('${job.title.replace(/'/g, "\\'")}', '${(job.job_type || 'Full-time').replace(/'/g, "\\'")}', [${reqsStr}])">
+                        <i class="fas fa-paper-plane"></i> Apply Now
+                    </button>
+                </div>
+            `;
+            }).join('');
+        }
+
+        document.addEventListener('DOMContentLoaded', loadCareerOpenings);
+    </script>
 
 
 
@@ -355,6 +364,7 @@
                         <li><a href="about.html">About Us</a></li>
                         <li><a href="equipment.html">Equipment</a></li>
                         <li><a href="services.html">Services</a></li>
+                        <li><a href="career.html">Careers</a></li>
                         <li><a href="contact.html">Contact</a></li>
                     </ul>
                 </div>

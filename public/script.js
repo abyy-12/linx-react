@@ -508,6 +508,47 @@ function closeInquiryModal() {
     }
 }
 
+// Generic Success Modal
+function showSuccessModal(title, message) {
+    const overlay = document.createElement('div');
+    overlay.style.position = 'fixed';
+    overlay.style.top = '0';
+    overlay.style.left = '0';
+    overlay.style.width = '100%';
+    overlay.style.height = '100%';
+    overlay.style.backgroundColor = 'rgba(0,0,0,0.6)';
+    overlay.style.zIndex = '10000';
+    overlay.style.display = 'flex';
+    overlay.style.alignItems = 'center';
+    overlay.style.justifyContent = 'center';
+    overlay.style.backdropFilter = 'blur(4px)';
+    
+    const modal = document.createElement('div');
+    modal.style.backgroundColor = 'white';
+    modal.style.padding = '40px';
+    modal.style.borderRadius = '16px';
+    modal.style.boxShadow = '0 20px 40px rgba(0,0,0,0.2)';
+    modal.style.textAlign = 'center';
+    modal.style.maxWidth = '400px';
+    modal.style.width = '90%';
+    modal.style.animation = 'fadeInUp 0.3s ease-out';
+    
+    modal.innerHTML = `
+        <i class="fas fa-check-circle" style="font-size: 4rem; color: #10B981; margin-bottom: 20px;"></i>
+        <h3 style="font-size: 1.5rem; color: #111827; margin-bottom: 12px; font-family: 'Montserrat', sans-serif;">${title}</h3>
+        <p style="color: #4B5563; font-size: 1rem; margin-bottom: 24px; line-height: 1.5; font-family: 'Poppins', sans-serif;">${message.replace(/\n/g, '<br>')}</p>
+        <button id="closeSuccessBtn" style="background-color: #A01516; color: white; border: none; padding: 12px 30px; border-radius: 8px; font-size: 1rem; font-weight: 600; cursor: pointer; transition: background-color 0.3s; font-family: 'Poppins', sans-serif;">OK</button>
+    `;
+    
+    overlay.appendChild(modal);
+    document.body.appendChild(overlay);
+    
+    const closeBtn = modal.querySelector('#closeSuccessBtn');
+    closeBtn.addEventListener('click', () => {
+        document.body.removeChild(overlay);
+    });
+}
+
 // Form Submission - Quote/Inquiry form
 function handleFormSubmit(e) {
     e.preventDefault();
@@ -528,7 +569,7 @@ function handleFormSubmit(e) {
             .then(data => {
                 console.log('[Quote Form] Response:', data);
                 if (data.success) {
-                    alert('Thank you for your inquiry!\n\nOur team will contact you within 24 hours.');
+                    showSuccessModal('Success!', 'Thank you for your inquiry!\n\nOur team will contact you within 24 hours.');
                     e.target.reset();
                     if (e.target === quickInquiryForm) {
                         closeInquiryModal();
@@ -634,6 +675,8 @@ function handleContactFormSubmit(e) {
                     if (successBox) {
                         successBox.textContent = 'Thank you for reaching out. Our team will contact you within 24 hours.';
                         successBox.classList.add('show');
+                    } else {
+                        showSuccessModal('Success!', 'Thank you for reaching out.\n\nOur team will contact you within 24 hours.');
                     }
                 } else {
                     alert('Error: ' + (data.message || 'Something went wrong'));
@@ -783,7 +826,7 @@ function handleApplySubmit(e) {
         .then(result => {
             console.log('[Career Apply] Response:', result);
             if (result.success) {
-                alert('Thank you for your application!\n\nOur HR team will review your details and get back to you soon.');
+                showSuccessModal('Application Submitted!', 'Thank you for your application.\n\nOur HR team will review your details and get back to you soon.');
                 form.reset();
                 closeApplyPanel();
             } else {

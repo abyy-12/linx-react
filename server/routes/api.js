@@ -184,4 +184,34 @@ router.post('/career', (req, res, next) => {
     }
 });
 
+// ==========================================
+// GET /api/equipment  (public — used by main website)
+// ==========================================
+router.get('/equipment', async (req, res) => {
+    try {
+        const result = await pool.query(
+            'SELECT id, name, category, brand, description, specs, image, price FROM equipment WHERE is_active = true ORDER BY sort_order ASC, id ASC'
+        );
+        res.json({ success: true, equipment: result.rows });
+    } catch (err) {
+        console.error('Equipment fetch error:', err);
+        res.status(500).json({ success: false, message: 'Server error' });
+    }
+});
+
+// ==========================================
+// GET /api/career-openings  (public — used by main website)
+// ==========================================
+router.get('/career-openings', async (req, res) => {
+    try {
+        const result = await pool.query(
+            'SELECT id, title, job_type, description, requirements, location, department FROM career_openings WHERE is_active = true ORDER BY sort_order ASC, id ASC'
+        );
+        res.json({ success: true, openings: result.rows });
+    } catch (err) {
+        console.error('Career openings fetch error:', err);
+        res.status(500).json({ success: false, message: 'Server error' });
+    }
+});
+
 module.exports = router;

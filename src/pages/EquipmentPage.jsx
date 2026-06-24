@@ -7,7 +7,7 @@ import { useModal } from '../context/ModalContext';
 export default function EquipmentPage() {
     const [searchParams] = useSearchParams();
     const navigate = useNavigate();
-    const { openRental } = useModal();
+    const { openRental, openEquipDetail } = useModal();
     const [activeFilter, setActiveFilter] = useState(searchParams.get('filter') || 'all');
     const [searchQuery, setSearchQuery] = useState(searchParams.get('search') || '');
     const [suggestions, setSuggestions] = useState([]);
@@ -76,8 +76,7 @@ export default function EquipmentPage() {
     const viewDetails = (name) => {
         const item = equipmentItems.find(e => e.name === name);
         if (item) {
-            const specs = Object.entries(item.specs || {}).map(([k, v]) => `${k.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase())}: ${v}`).join('\n');
-            alert(`${item.name}\n\nBrand: ${item.brand}\nCategory: ${getCategoryLabel(item.category)}\n\nDescription:\n${item.description}\n\nSpecifications:\n${specs}`);
+            openEquipDetail(item);
         }
     };
 

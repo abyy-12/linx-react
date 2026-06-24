@@ -1,22 +1,27 @@
 import { useState } from 'react';
 import { jobOpenings } from '../data/jobOpenings';
+import { useModal } from '../context/ModalContext';
 
 export default function CareersPage() {
+    const { showToast } = useModal();
     const [applyPanelOpen, setApplyPanelOpen] = useState(false);
     const [selectedJob, setSelectedJob] = useState(null);
     const [formData, setFormData] = useState({ fullName: '', email: '', phone: '', position: '', experience: '', cover: '' });
     const [submitting, setSubmitting] = useState(false);
+    const [submitted, setSubmitted] = useState(false);
 
     const openApplyPanel = (job) => {
         setSelectedJob(job);
         setFormData(prev => ({ ...prev, position: job.title }));
         setApplyPanelOpen(true);
+        setSubmitted(false);
     };
 
     const closeApplyPanel = () => {
         setApplyPanelOpen(false);
         setSelectedJob(null);
         setFormData({ fullName: '', email: '', phone: '', position: '', experience: '', cover: '' });
+        setSubmitted(false);
     };
 
     const handleSubmit = async (e) => {
@@ -37,13 +42,12 @@ export default function CareersPage() {
             });
             const data = await res.json();
             if (data.success) {
-                alert('Application submitted successfully! We will contact you soon.');
-                closeApplyPanel();
+                setSubmitted(true);
             } else {
-                alert('Error: ' + (data.message || 'Something went wrong'));
+                showToast(data.message || 'Something went wrong', 'error');
             }
         } catch {
-            alert('An error occurred. Please try again.');
+            showToast('An error occurred. Please try again.', 'error');
         } finally {
             setSubmitting(false);
         }
@@ -82,43 +86,61 @@ export default function CareersPage() {
             {applyPanelOpen && selectedJob && (
                 <div className="apply-panel-overlay" id="applyPanelOverlay" style={{ display: 'flex' }}>
                     <div className="apply-panel">
-                        <div className="apply-panel-requirements">
-                            <h3>{selectedJob.title}</h3>
-                            <span className="job-badge-light">{selectedJob.type}</span>
-                            <h4>Requirements</h4>
-                            <ul>
-                                {selectedJob.requirements.map((req, i) => (
-                                    <li key={i}>{req}</li>
-                                ))}
-                            </ul>
-                        </div>
-                        <div className="apply-panel-form">
-                            <button className="apply-panel-close" onClick={closeApplyPanel}>&times;</button>
-                            <h3>Submit Your Details</h3>
-                            <form onSubmit={handleSubmit}>
-                                <div className="form-group">
-                                    <input type="text" name="fullName" placeholder="Full Name" required value={formData.fullName} onChange={handleChange} />
+                        {submitted ? (
+                            <div className="apply-panel-success">
+                                <button className="apply-panel-close" onClick={closeApplyPanel}>&times;</button>
+                                <div className="modal-success-state">
+                                    <div className="success-icon-wrap">
+                                        <i className="fas fa-check-circle"></i>
+                                    </div>
+                                    <h2>Application Submitted!</h2>
+                                    <p>Thank you for applying for <strong>{selectedJob.title}</strong>. Our HR team will review your application and contact you soon.</p>
+                                    <button className="btn-primary" onClick={closeApplyPanel} style={{ marginTop: '20px', padding: '14px 40px', fontSize: '1.05rem' }}>
+                                        <i className="fas fa-thumbs-up"></i> Got it!
+                                    </button>
                                 </div>
-                                <div className="form-group">
-                                    <input type="email" name="email" placeholder="Email Address" required value={formData.email} onChange={handleChange} />
+                            </div>
+                        ) : (
+                            <>
+                                <div className="apply-panel-requirements">
+                                    <h3>{selectedJob.title}</h3>
+                                    <span className="job-badge-light">{selectedJob.type}</span>
+                                    <h4>Requirements</h4>
+                                    <ul>
+                                        {selectedJob.requirements.map((req, i) => (
+                                            <li key={i}>{req}</li>
+                                        ))}
+                                    </ul>
                                 </div>
-                                <div className="form-group">
-                                    <input type="tel" name="phone" placeholder="Phone Number" required value={formData.phone} onChange={handleChange} />
+                                <div className="apply-panel-form">
+                                    <button className="apply-panel-close" onClick={closeApplyPanel}>&times;</button>
+                                    <h3>Submit Your Details</h3>
+                                    <form onSubmit={handleSubmit}>
+                                        <div className="form-group">
+                                            <input type="text" name="fullName" placeholder="Full Name" required value={formData.fullName} onChange={handleChange} />
+                                        </div>
+                                        <div className="form-group">
+                                            <input type="email" name="email" placeholder="Email Address" required value={formData.email} onChange={handleChange} />
+                                        </div>
+                                        <div className="form-group">
+                                            <input type="tel" name="phone" placeholder="Phone Number" required value={formData.phone} onChange={handleChange} />
+                                        </div>
+                                        <div className="form-group">
+                                            <input type="text" name="position" placeholder="Position Applied For" readOnly value={formData.position} />
+                                        </div>
+                                        <div className="form-group">
+                                            <input type="text" name="experience" placeholder="Years of Experience" required value={formData.experience} onChange={handleChange} />
+                                        </div>
+                                        <div className="form-group">
+                                            <textarea name="cover" placeholder="Brief cover message (optional)" rows="3" value={formData.cover} onChange={handleChange}></textarea>
+                                        </div>
+                                        <button type="submit" className="btn-submit" disabled={submitting}>
+                                            {submitting ? <><i className="fas fa-spinner fa-spin"></i> Submitting...</> : <><i className="fas fa-paper-plane"></i> Submit Application</>}
+                                        </button>
+                                    </form>
                                 </div>
-                                <div className="form-group">
-                                    <input type="text" name="position" placeholder="Position Applied For" readOnly value={formData.position} />
-                                </div>
-                                <div className="form-group">
-                                    <input type="text" name="experience" placeholder="Years of Experience" required value={formData.experience} onChange={handleChange} />
-                                </div>
-                                <div className="form-group">
-                                    <textarea name="cover" placeholder="Brief cover message (optional)" rows="3" value={formData.cover} onChange={handleChange}></textarea>
-                                </div>
-                                <button type="submit" className="btn-submit" disabled={submitting}>
-                                    {submitting ? <><i className="fas fa-spinner fa-spin"></i> Submitting...</> : <><i className="fas fa-paper-plane"></i> Submit Application</>}
-                                </button>
-                            </form>
-                        </div>
+                            </>
+                        )}
                     </div>
                 </div>
             )}
@@ -142,8 +164,8 @@ export default function CareersPage() {
                             </div>
                             <p style={{ color: 'rgba(0, 0, 0, 0.5)', fontSize: '0.88rem', marginTop: '20px', lineHeight: 1.6 }}>Reach out to us for any career inquiries. We're happy to help!</p>
                         </div>
-                        <div className="contracting-image-side">
-                            <img src="/logo.jpeg" alt="LINX Logo" />
+                        <div className="hr-logo-side">
+                            <img src="/logo.jpeg" alt="LINX Logo" style={{ maxHeight: '80px', width: 'auto', objectFit: 'contain' }} />
                             <p className="logo-tagline">Connecting Projects...<br />Powering Progress...</p>
                         </div>
                     </div>

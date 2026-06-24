@@ -8,6 +8,9 @@ export function ModalProvider({ children }) {
     const [cartOpen, setCartOpen] = useState(false);
     const [rentalModalOpen, setRentalModalOpen] = useState(false);
     const [rentalItemId, setRentalItemId] = useState(null);
+    const [equipDetailOpen, setEquipDetailOpen] = useState(false);
+    const [equipDetailItem, setEquipDetailItem] = useState(null);
+    const [toast, setToast] = useState(null);
 
     const openInquiry = useCallback((service = '') => {
         setPreSelectedService(service);
@@ -43,11 +46,33 @@ export function ModalProvider({ children }) {
         document.body.style.overflow = 'auto';
     }, []);
 
+    const openEquipDetail = useCallback((item) => {
+        setEquipDetailItem(item);
+        setEquipDetailOpen(true);
+        document.body.style.overflow = 'hidden';
+    }, []);
+
+    const closeEquipDetail = useCallback(() => {
+        setEquipDetailOpen(false);
+        setEquipDetailItem(null);
+        document.body.style.overflow = 'auto';
+    }, []);
+
+    const showToast = useCallback((message, type = 'success') => {
+        setToast({ message, type });
+    }, []);
+
+    const clearToast = useCallback(() => {
+        setToast(null);
+    }, []);
+
     return (
         <ModalContext.Provider value={{
             inquiryOpen, preSelectedService, openInquiry, closeInquiry,
             cartOpen, openCart, closeCart,
-            rentalModalOpen, rentalItemId, openRental, closeRental
+            rentalModalOpen, rentalItemId, openRental, closeRental,
+            equipDetailOpen, equipDetailItem, openEquipDetail, closeEquipDetail,
+            toast, showToast, clearToast
         }}>
             {children}
         </ModalContext.Provider>

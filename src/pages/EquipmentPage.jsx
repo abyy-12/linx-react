@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useSearchParams, useNavigate } from 'react-router-dom';
-import { equipmentItems, equipmentTypeFilters, getCategoryLabel, renderSpecs } from '../data/equipment';
+import { equipmentTypeFilters, getCategoryLabel, renderSpecs } from '../data/equipment';
 import { generateSuggestions } from '../data/searchData';
 import { useModal } from '../context/ModalContext';
 
@@ -8,11 +8,31 @@ export default function EquipmentPage() {
     const [searchParams] = useSearchParams();
     const navigate = useNavigate();
     const { openRental, openEquipDetail } = useModal();
+    const [equipmentItems, setEquipmentItems] = useState([]);
     const [activeFilter, setActiveFilter] = useState(searchParams.get('filter') || 'all');
     const [searchQuery, setSearchQuery] = useState(searchParams.get('search') || '');
     const [suggestions, setSuggestions] = useState([]);
     const [showSuggestions, setShowSuggestions] = useState(false);
     const [searchInput, setSearchInput] = useState(searchParams.get('search') || '');
+
+    useEffect(() => {
+        const fetchEquipment = async () => {
+            try {
+                const res = await fetch('/api/equipment');
+                const data = await res.json();
+                if (data.success && data.equipment) {
+                    const parsedEquipment = data.equipment.map(item => ({
+                        ...item,
+                        specs: typeof item.specs === 'string' ? JSON.parse(item.specs) : item.specs || {}
+                    }));
+                    setEquipmentItems(parsedEquipment);
+                }
+            } catch (err) {
+                console.error('Failed to fetch equipment', err);
+            }
+        };
+        fetchEquipment();
+    }, []);
 
     useEffect(() => {
         const f = searchParams.get('filter');

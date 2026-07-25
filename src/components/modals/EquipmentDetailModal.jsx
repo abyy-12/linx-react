@@ -19,11 +19,11 @@ export default function EquipmentDetailModal() {
                 <button className="modal-close" onClick={closeEquipDetail}>&times;</button>
                 <h2><i className="fas fa-info-circle"></i> Equipment Details</h2>
                 
-                <div className="equip-detail-body">
-                    <div className="equip-detail-image">
-                        <img src={equipDetailItem.image} alt={equipDetailItem.name} />
+                <div className="equip-detail-body" style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
+                    <div className="equip-detail-image" style={{ width: '100%', textAlign: 'center' }}>
+                        <img src={equipDetailItem.image} alt={equipDetailItem.name} style={{ maxWidth: '100%', maxHeight: '300px', objectFit: 'contain' }} />
                     </div>
-                    <div className="equip-detail-info">
+                    <div className="equip-detail-info" style={{ width: '100%' }}>
                         <div className="vehicle-category" style={{ marginBottom: '10px', display: 'inline-block' }}>
                             {getCategoryLabel(equipDetailItem.category)}
                         </div>

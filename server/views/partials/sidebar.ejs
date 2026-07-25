@@ -28,7 +28,7 @@
             <i class="fas fa-shopping-cart"></i>
             <span>Cart Inquiries</span>
             <% if(cart_count > 0) { %>
-                <span class="badge" style="background: var(--secondary);"><%= cart_count %></span>
+                <span class="badge"><%= cart_count %></span>
             <% } %>
         </a>
         <a href="/admin/careers" class="menu-item <%= activePage === 'careers' ? 'active' : '' %>">

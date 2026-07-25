@@ -1543,6 +1543,7 @@ h4 {
     display: flex;
     flex-direction: column;
     gap: 10px;
+    flex: 1;
 }
 
 .vehicle-category {
@@ -3424,19 +3425,24 @@ h4 {
     .nav-menu {
         position: fixed;
         top: 70px;
-        left: -100%;
-        width: 100%;
+        right: -100%;
+        left: auto;
+        width: 270px;
+        max-width: 80vw;
+        height: calc(100vh - 70px);
         background-color: white;
         flex-direction: column;
         padding: 20px;
-        box-shadow: var(--shadow);
-        transition: var(--transition);
+        box-shadow: -5px 0 25px rgba(0, 0, 0, 0.15);
+        transition: right 0.3s ease;
         gap: 0;
         z-index: 1000;
+        overflow-y: auto;
     }
 
     .nav-menu.active {
-        left: 0;
+        right: 0;
+        left: auto;
     }
 
     .nav-link {
@@ -5332,4 +5338,112 @@ h4 {
 
 .toast-close:hover {
     color: #333;
+}
+
+/* ================================================
+   ROBUST MOBILE FIXES
+   ================================================ */
+@media (max-width: 768px) {
+    .nav-right {
+        gap: 10px !important;
+    }
+    
+    /* Compact Get Quote button on mobile navbar */
+    .nav-right #inquiryBtn {
+        display: inline-flex !important;
+        padding: 7px 12px !important;
+        font-size: 0.78rem !important;
+        gap: 5px !important;
+        border-radius: 6px !important;
+        white-space: nowrap !important;
+    }
+    
+    /* Hamburger animation */
+    .hamburger.active span:nth-child(1) {
+        transform: translateY(7px) rotate(45deg);
+    }
+    .hamburger.active span:nth-child(2) {
+        opacity: 0;
+    }
+    .hamburger.active span:nth-child(3) {
+        transform: translateY(-7px) rotate(-45deg);
+    }
+    
+    /* Fix checkout / modal UI on mobile */
+    .modal {
+        align-items: flex-start !important;
+        padding-top: 15vh !important;
+    }
+    .modal-content {
+        max-height: 80vh !important;
+        overflow-y: auto !important;
+        padding: 20px !important;
+        width: 95% !important;
+    }
+    
+    /* Ensure body doesn't horizontal scroll (no html selector) */
+    body {
+        overflow-x: hidden;
+        width: 100%;
+    }
+    
+    /* Fix hero section padding for mobile */
+    .hero {
+        min-height: 400px !important;
+        height: 60vh !important;
+    }
+    
+    .hero-title {
+        font-size: 2.2rem !important;
+    }
+    
+    /* Improve padding for all main sections */
+    .section {
+        padding: 60px 0 !important;
+    }
+
+    /* Force 2 columns format for specified grids on all mobile */
+    .fleet-list, .vehicles-grid, .services-grid, .benefits-grid, .process-steps {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 15px !important;
+    }
+
+    /* Scale down elements inside 2-column mobile grids */
+    .fleet-item-title, .service-card h3, .benefit-card h3, .catalog-card h3, .vehicles-grid h3, .process-steps h3 {
+        font-size: 0.95rem !important;
+        margin-bottom: 5px !important;
+    }
+    .fleet-item-body p, .service-card p, .benefit-card p, .vehicles-grid p, .process-steps p {
+        font-size: 0.75rem !important;
+        line-height: 1.3 !important;
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+    .fleet-item-body, .service-card, .benefit-card, .catalog-card, .vehicle-content {
+        padding: 10px !important;
+    }
+    .fleet-item-actions, .vehicle-actions {
+        flex-direction: column;
+        gap: 5px !important;
+    }
+    .btn-inquiry, .service-link, .btn-view, .btn-rent {
+        padding: 6px 10px !important;
+        font-size: 0.75rem !important;
+        width: 100% !important;
+        text-align: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-title {
+        font-size: 1.6rem !important;
+    }
+    .modal {
+        padding-top: 5vh !important;
+    }
+    .modal-content {
+        max-height: 90vh !important;
+    }
 }

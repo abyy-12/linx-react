@@ -27,6 +27,11 @@ function requireAuth(req, res, next) {
     // res.redirect('/admin/login');
 }
 
+// GET /admin/
+router.get('/', (req, res) => {
+    res.redirect('/admin/dashboard');
+});
+
 // ==========================================
 // GET /admin/login
 // ==========================================

@@ -1,14 +1,35 @@
-import { useState } from 'react';
-import { jobOpenings } from '../data/jobOpenings';
+import { useState, useEffect } from 'react';
 import { useModal } from '../context/ModalContext';
 
 export default function CareersPage() {
     const { showToast } = useModal();
+    const [jobOpenings, setJobOpenings] = useState([]);
     const [applyPanelOpen, setApplyPanelOpen] = useState(false);
     const [selectedJob, setSelectedJob] = useState(null);
     const [formData, setFormData] = useState({ fullName: '', email: '', phone: '', position: '', experience: '', cover: '' });
     const [submitting, setSubmitting] = useState(false);
     const [submitted, setSubmitted] = useState(false);
+
+    useEffect(() => {
+        const fetchOpenings = async () => {
+            try {
+                const res = await fetch('/api/career-openings');
+                const data = await res.json();
+                if (data.success && data.openings) {
+                    // Parse requirements if it's a string, format job_type to type to match existing structure
+                    const formattedJobs = data.openings.map(job => ({
+                        ...job,
+                        type: job.job_type,
+                        requirements: typeof job.requirements === 'string' ? JSON.parse(job.requirements) : job.requirements || []
+                    }));
+                    setJobOpenings(formattedJobs);
+                }
+            } catch (err) {
+                console.error('Failed to fetch job openings', err);
+            }
+        };
+        fetchOpenings();
+    }, []);
 
     const openApplyPanel = (job) => {
         setSelectedJob(job);

@@ -36,18 +36,27 @@ app.use('/api', apiRoutes);
 const adminRoutes = require('./routes/admin');
 app.use('/admin', adminRoutes);
 
+// --- Root route handler ---
+app.get('/', (req, res) => {
+  if (req.headers.accept && req.headers.accept.includes('text/html')) {
+    return res.redirect('http://localhost:5173');
+  }
+  res.json({ status: 'LINX Backend API Server Running', admin: '/admin/dashboard' });
+});
+
 // --- Start server (only when running locally, not on Vercel) ---
 if (!process.env.VERCEL) {
   app.listen(PORT, () => {
     console.log(`
-  ╔══════════════════════════════════════════╗
-  ║     LINX Equipment Rental Server         ║
-  ║                                          ║
-  ║  🌐 Website:  http://localhost:${PORT}      ║
-  ║  🔧 Admin:    http://localhost:${PORT}/admin/dashboard  ║
-  ║                                          ║
-  ║  Press Ctrl+C to stop                    ║
-  ╚══════════════════════════════════════════╝
+  ╔═════════════════════════════════════════════════════╗
+  ║        LINX Equipment Rental Server                 ║
+  ║                                                     ║
+  ║  🌐 Frontend App:  http://localhost:5173            ║
+  ║  ⚙️  Backend API:   http://localhost:${PORT}/api        ║
+  ║  🔧 Admin Panel:   http://localhost:${PORT}/admin/dashboard║
+  ║                                                     ║
+  ║  Press Ctrl+C to stop                               ║
+  ╚═════════════════════════════════════════════════════╝
   `);
   });
 }

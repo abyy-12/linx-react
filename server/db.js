@@ -7,11 +7,11 @@ const pool = process.env.DATABASE_URL
     ssl: { rejectUnauthorized: false }
   })
   : new Pool({
-    host: '127.0.0.1',
-    port: 5433,
-    user: 'postgres',
-    password: 'passkey12',
-    database: 'linx_admin',
+    host: process.env.DB_HOST || '127.0.0.1',
+    port: process.env.DB_PORT || 5432,
+    user: process.env.DB_USER || 'postgres',
+    password: process.env.DB_PASSWORD || 'passkey12',
+    database: process.env.DB_NAME || 'linx_admin',
   });
 
 // Test connection on startup
